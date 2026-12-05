@@ -142,8 +142,8 @@ footer p{margin:.5rem 0 0}
 
     <span class="ctl">
       <label for="rate">tempo</label>
-      <input type="range" id="rate" min="0.4" max="1.1" step="0.05" value="0.7">
-      <span class="val" id="rateVal">0.70×</span>
+      <input type="range" id="rate" min="0.5" max="1.25" step="0.05" value="0.85">
+      <span class="val" id="rateVal">0.85×</span>
     </span>
 
     <span class="ctl">
@@ -187,7 +187,7 @@ footer p{margin:.5rem 0 0}
 
   <footer>
     <p><kbd>spacja</kbd> powtórz bieżące · <kbd>↓</kbd> <kbd>↑</kbd> następne, poprzednie · <kbd>Esc</kbd> stop</p>
-    <p>Otwieraj w Safari (macOS / iOS) — mowa idzie przez systemowe głosy Apple (w tym głosy Premium / Rozszerzone).</p>
+    <p>Wbudowane głosy neuralne (Yunxi, Xiaoxiao) działają w każdej przeglądarce na Macu i iPhonie. Własny zestaw korzysta z głosów systemu.</p>
   </footer>
 </div>
 
@@ -547,18 +547,53 @@ function render(set){
 }
 
 /* ============ mowa ============ */
+const NEURAL = [
+  { id:'neural:yunxi', dir:'yunxi', label:'Yunxi Neural (męski) · zh-CN' },
+  { id:'neural:xiaoxiao', dir:'xiaoxiao', label:'Xiaoxiao Neural (żeński) · zh-CN' },
+];
+const player = new Audio();
+player.preload = 'auto';
+let audioDone = null;
+function stopAudio(){
+  player.onended = player.onerror = null;
+  try{ player.pause(); player.currentTime = 0; }catch(_){}
+  if(audioDone){ const fn = audioDone; audioDone = null; fn(); }
+}
+function audioId(text){
+  let h = 0xcbf29ce484222325n;
+  for(const b of new TextEncoder().encode(text)){
+    h = ((h ^ BigInt(b)) * 0x100000001b3n) & 0xffffffffffffffffn;
+  }
+  return h.toString(16).padStart(16, '0');
+}
+
 const synth=window.speechSynthesis;
-let voices=[],chosen=null;
+let voices=[],chosen=null,chosenNeural=NEURAL[0];
 const voiceSel=document.getElementById('voice'), notice=document.getElementById('noVoice');
 const isZh = v => /^(zh|cmn|yue|wuu)/i.test(v.lang||'');
+function pickBestBrowserVoice(){
+  let p = voices.findIndex(v=>isZh(v) && /premium|高级/i.test(v.name+' '+(v.voiceURI||'')));
+  if(p<0) p = voices.findIndex(v=>isZh(v) && /enhanced|rozszerzon|ulepszon|优质/i.test(v.name+' '+(v.voiceURI||'')));
+  if(p<0) p = voices.findIndex(v=>/zh[-_]CN/i.test(v.lang||''));
+  if(p<0) p = voices.findIndex(isZh);
+  return p>=0 ? voices[p] : (voices[0]||null);
+}
+function applyVoiceChoice(val){
+  const n = NEURAL.find(x=>x.id===val);
+  if(n){ chosenNeural = n; chosen = pickBestBrowserVoice(); return; }
+  chosenNeural = null;
+  chosen = voices[+val] || pickBestBrowserVoice();
+}
 function loadVoices(){
   const got=(synth&&synth.getVoices()||[]).slice();
-  if(!got.length) return;
   voices=got;
   const zh=voices.filter(isZh), rest=voices.filter(v=>!isZh(v));
   const keep=voiceSel.value;
   voiceSel.innerHTML=""; voiceSel.disabled=false;
-  notice.hidden = zh.length>0;
+  notice.hidden = true;
+  const gn=document.createElement('optgroup'); gn.label='neuralne (studio · '+NEURAL.length+')';
+  NEURAL.forEach(n=>{ const o=document.createElement('option'); o.value=n.id; o.textContent=n.label; gn.appendChild(o); });
+  voiceSel.appendChild(gn);
   const mk=(list,label)=>{
     if(!list.length) return;
     const g=document.createElement('optgroup'); g.label=label;
@@ -566,29 +601,36 @@ function loadVoices(){
       o.value=String(voices.indexOf(v)); o.textContent=v.name+' · '+v.lang; g.appendChild(o); });
     voiceSel.appendChild(g);
   };
-  mk(zh,'chińskie ('+zh.length+')');
-  mk(rest,'pozostałe ('+rest.length+')');
-  let pick=-1;
-  try{ const s=localStorage.getItem('tw:voice');
-    if(s) pick=voices.findIndex(v=>(v.voiceURI||v.name)===s); }catch(_){}
-  if(pick<0 && keep && voices[+keep]) pick=+keep;
-  if(pick<0) pick=voices.findIndex(v=>isZh(v) && /premium|高级/i.test(v.name));
-  if(pick<0) pick=voices.findIndex(v=>isZh(v) && /enhanced|rozszerzon|ulepszon|优质/i.test(v.name));
-  if(pick<0) pick=voices.findIndex(v=>/zh[-_]CN/i.test(v.lang||''));
-  if(pick<0 && zh.length) pick=voices.indexOf(zh[0]);
-  if(pick<0) pick=0;
-  voiceSel.value=String(pick); chosen=voices[pick];
+  mk(zh,'przeglądarka — chińskie ('+zh.length+')');
+  mk(rest,'przeglądarka — pozostałe ('+rest.length+')');
+  let val = null;
+  try{
+    const s = localStorage.getItem('tw:voice2');
+    if(s){
+      if(NEURAL.some(x=>x.id===s)) val = s;
+      else {
+        const idx = voices.findIndex(v=>(v.voiceURI||v.name)===s);
+        if(idx>=0) val = String(idx);
+      }
+    }
+  }catch(_){}
+  if(!val && keep && [...voiceSel.options].some(o=>o.value===keep)) val = keep;
+  if(!val) val = NEURAL[0].id;
+  voiceSel.value = val;
+  applyVoiceChoice(val);
   const d=document.getElementById('vCount');
-  if(d) d.textContent=voices.length+' głosów w przeglądarce, w tym '+zh.length+' chińskich';
+  if(d) d.textContent='2 głosy neuralne (Yunxi, Xiaoxiao) · '+voices.length+' głosów w przeglądarce ('+zh.length+' chińskich)';
 }
+loadVoices();
 if(synth){
-  loadVoices();
   [300,1200,3000].forEach(t=>setTimeout(loadVoices,t));
   if(typeof synth.addEventListener==='function') synth.addEventListener('voiceschanged',loadVoices);
 }
 voiceSel.addEventListener('change',()=>{
-  chosen=voices[voiceSel.value];
-  try{ localStorage.setItem('tw:voice',(chosen&&(chosen.voiceURI||chosen.name))||''); }catch(_){}
+  const val = voiceSel.value;
+  applyVoiceChoice(val);
+  const key = chosenNeural ? chosenNeural.id : ((chosen&&(chosen.voiceURI||chosen.name))||'');
+  try{ localStorage.setItem('tw:voice2', key); }catch(_){}
 });
 
 const rate=document.getElementById('rate'),gap=document.getElementById('gap');
@@ -596,16 +638,45 @@ const rateVal=document.getElementById('rateVal'),gapVal=document.getElementById(
 rate.addEventListener('input',()=>rateVal.textContent=(+rate.value).toFixed(2)+'×');
 gap.addEventListener('input',()=>gapVal.textContent=(+gap.value).toFixed(1)+' s');
 
-function speak(text,slow){
+function speakBrowser(text,slow){
   return new Promise(res=>{
     if(!synth){ res(); return; }
     const u=new SpeechSynthesisUtterance(text);
-    if(chosen) u.voice=chosen;
-    u.lang=chosen?chosen.lang:'zh-CN';
+    const v = chosen || pickBestBrowserVoice();
+    if(v) u.voice=v;
+    u.lang=v?v.lang:'zh-CN';
     u.rate=slow?Math.max(.35,+rate.value-.25):+rate.value;
     u.onend=res; u.onerror=res;
     synth.speak(u);
   });
+}
+function speakNeural(text,slow,dir){
+  return new Promise(res=>{
+    stopAudio();
+    const url='audio/'+dir+'/'+audioId(text)+'.mp3';
+    const spd=slow?Math.max(.5,+rate.value-.25):+rate.value;
+    let settled=false;
+    const finish=ok=>{
+      if(settled) return; settled=true;
+      player.onended=player.onerror=null;
+      audioDone=null;
+      if(!ok) speakBrowser(text,slow).then(res);
+      else res();
+    };
+    audioDone=()=>{ settled=true; player.onended=player.onerror=null; res(); };
+    player.src=url;
+    player.defaultPlaybackRate=spd;
+    player.playbackRate=spd;
+    player.preservesPitch=true;
+    player.onended=()=>finish(true);
+    player.onerror=()=>finish(false);
+    const p=player.play();
+    if(p && typeof p.catch==='function') p.catch(()=>finish(false));
+  });
+}
+function speak(text,slow){
+  if(chosenNeural) return speakNeural(text,slow,chosenNeural.dir);
+  return speakBrowser(text,slow);
 }
 function wait(ms,rowEl){
   return new Promise(res=>{
@@ -668,12 +739,13 @@ async function drillFrom(start){
 function stopAll(){
   running=false; drilling=false;
   cancelAnimationFrame(raf);
+  stopAudio();
   if(synth) synth.cancel();
   rows.forEach(r=>{ r.classList.remove('waiting'); const b=r.querySelector('.gap i'); if(b) b.style.width='0'; });
   lit(null);
 }
 
-document.getElementById('drill').addEventListener('click',()=>{ stopAll(); setTimeout(()=>drillFrom(0),60); });
+document.getElementById('drill').addEventListener('click',()=>{ stopAll(); drillFrom(0); });
 document.getElementById('stop').addEventListener('click',stopAll);
 
 sheet.addEventListener('click',async e=>{
