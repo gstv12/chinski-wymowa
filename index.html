@@ -1,0 +1,758 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Trener wymowy 汉语</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans:wght@400;600&family=Noto+Serif+SC:wght@400;600&display=swap">
+
+<style>
+/* Layout: sticky sterownik + jedna kolumna komórek; zdanie dzieli się na człony klikane osobno */
+:root{
+  --paper:#f6f7f3;
+  --cell:#fffffd;
+  --ink:#1b201c;
+  --ink-soft:#5f6a62;
+  --rule:#d9ded6;
+  --jade:#2f6f5e;
+  --jade-ghost:rgba(47,111,94,.1);
+  --jade-lit:rgba(47,111,94,.18);
+  --warn:#9a5a1e;
+  --font-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --font-han:"Noto Serif SC","Songti SC","SimSun",serif;
+  --font-pin:"Noto Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#101310;--cell:#181d18;--ink:#e7ece5;--ink-soft:#97a299;
+    --rule:#2a312a;--jade:#71b9a0;--jade-ghost:rgba(113,185,160,.13);
+    --jade-lit:rgba(113,185,160,.24);--warn:#d8a05e;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#101310;--cell:#181d18;--ink:#e7ece5;--ink-soft:#97a299;
+  --rule:#2a312a;--jade:#71b9a0;--jade-ghost:rgba(113,185,160,.13);
+  --jade-lit:rgba(113,185,160,.24);--warn:#d8a05e;color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-display);
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--paper)}
+
+.wrap{max-width:46rem;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 4rem}
+
+.masthead{padding-block:2rem 1rem}
+.masthead h1{font-size:clamp(1.6rem,5vw,2.1rem);font-weight:600;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.masthead h1 .hanmark{font-family:var(--font-han);font-weight:600}
+.masthead p{margin:.4rem 0 0;color:var(--ink-soft);font-size:.95rem;max-width:34rem}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--paper);
+  border-block:1px solid var(--rule);padding-block:.7rem;
+  display:flex;flex-wrap:wrap;gap:.5rem .85rem;align-items:center}
+
+button{font:inherit;cursor:pointer;border-radius:3px;border:1px solid var(--rule);
+  background:var(--cell);color:var(--ink);padding:.4rem .8rem;transition:border-color .12s,background .12s}
+button:hover{border-color:var(--jade)}
+button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.primary{background:var(--jade);border-color:var(--jade);color:#fff;font-weight:600}
+.primary:hover{filter:brightness(1.08);border-color:var(--jade)}
+
+.ctl{display:flex;align-items:center;gap:.45rem;font-size:.82rem;color:var(--ink-soft)}
+.ctl label{font-family:var(--font-pin);text-transform:uppercase;letter-spacing:.06em;font-size:.68rem}
+input[type=range]{width:5rem;accent-color:var(--jade)}
+select{font:inherit;font-size:.82rem;max-width:min(18rem,60vw);padding:.3rem;border:1px solid var(--rule);
+  border-radius:3px;background:var(--cell);color:var(--ink)}
+.val{font-family:var(--font-pin);font-variant-numeric:tabular-nums;font-size:.78rem;min-width:2.3rem}
+.toggles{display:flex;gap:.4rem;margin-left:auto;flex-wrap:wrap}
+.toggles button{font-size:.8rem;padding:.35rem .65rem;font-family:var(--font-pin)}
+.toggles button[aria-pressed="false"]{color:var(--ink-soft);opacity:.6}
+
+.notice{margin-block:1rem 0;padding:.9rem 1rem;border-left:3px solid var(--warn);
+  background:var(--jade-ghost);font-size:.9rem;border-radius:0 3px 3px 0}
+.notice code{font-family:var(--font-pin);font-size:.85em}
+
+/* ---- własny zestaw ---- */
+.custom{margin-block:1rem 0;padding:1rem;border:1px dashed var(--rule);border-radius:3px;background:var(--cell)}
+.custom h2{margin:0 0 .3rem;font-size:1rem;font-weight:600}
+.custom p{margin:0 0 .7rem;font-size:.86rem;color:var(--ink-soft)}
+.custom textarea{width:100%;min-height:7rem;font-family:var(--font-han);font-size:1rem;line-height:1.7;
+  padding:.6rem;border:1px solid var(--rule);border-radius:3px;background:var(--paper);color:var(--ink);resize:vertical}
+.custom .actions{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap}
+
+/* ---- komórki ---- */
+ol.sheet{list-style:none;margin:1.4rem 0 0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+.row{display:grid;grid-template-columns:2.2rem 1fr;gap:.9rem;background:var(--cell);
+  border:1px solid var(--rule);border-radius:3px;padding:.95rem 1rem;align-items:start;min-width:0;
+  transition:border-color .15s,box-shadow .15s}
+.row.active{border-color:var(--jade);box-shadow:0 0 0 1px var(--jade)}
+.row.done .num{color:var(--jade)}
+.num{font-family:var(--font-pin);font-variant-numeric:tabular-nums;font-size:.78rem;
+  color:var(--ink-soft);padding-top:.5rem;letter-spacing:.04em}
+.body{min-width:0;display:flex;flex-direction:column;gap:.3rem}
+
+.han{font-family:var(--font-han);font-size:clamp(1.3rem,4.4vw,1.6rem);line-height:1.8;letter-spacing:.03em}
+.pin{font-family:var(--font-pin);font-size:.9rem;color:var(--jade);letter-spacing:.015em;line-height:1.7}
+.pl{font-size:.92rem;color:var(--ink-soft);font-style:italic}
+.hidden-line{visibility:hidden}
+
+.ck{cursor:pointer;border-radius:2px;padding:.05em .1em;transition:background .12s}
+.ck:hover{background:var(--jade-ghost)}
+.ck.lit{background:var(--jade-lit)}
+.sep{display:none;color:var(--rule);padding:0 .25em;user-select:none}
+body.chunked .sep{display:inline}
+body.chunked .pin .sep{color:var(--rule)}
+
+.rowctl{display:flex;gap:.35rem;margin-top:.35rem;flex-wrap:wrap}
+.rowctl button{padding:.22rem .6rem;font-size:.78rem;font-family:var(--font-pin)}
+
+.gap{height:2px;background:var(--rule);border-radius:2px;overflow:hidden;margin-top:.5rem}
+.gap i{display:block;height:100%;width:0;background:var(--jade)}
+.row:not(.waiting) .gap{display:none}
+
+footer{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.84rem;color:var(--ink-soft)}
+footer kbd{font-family:var(--font-pin);font-size:.78em;border:1px solid var(--rule);
+  border-radius:3px;padding:.05em .35em;background:var(--paper)}
+footer p{margin:.5rem 0 0}
+
+@media (max-width:460px){
+  .row{grid-template-columns:1.6rem 1fr;gap:.6rem;padding:.8rem .75rem}
+  .toggles{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <h1>Trener wymowy <span class="hanmark">汉语</span></h1>
+    <p>Kliknij człon, żeby usłyszeć sam ten kawałek. Kliknij numer zdania, żeby usłyszeć całość. Tryb ćwiczenia przechodzi przez zestaw i zostawia ciszę na powtórzenie.</p>
+  </header>
+
+  <div class="bar">
+    <span class="ctl">
+      <label for="setSel">zestaw</label>
+      <select id="setSel"></select>
+    </span>
+
+    <button id="drill" class="primary">Ćwicz</button>
+    <button id="stop">Stop</button>
+
+    <span class="ctl">
+      <label for="rate">tempo</label>
+      <input type="range" id="rate" min="0.4" max="1.1" step="0.05" value="0.7">
+      <span class="val" id="rateVal">0.70×</span>
+    </span>
+
+    <span class="ctl">
+      <label for="gap">pauza</label>
+      <input type="range" id="gap" min="0" max="6" step="0.5" value="2.5">
+      <span class="val" id="gapVal">2.5 s</span>
+    </span>
+
+    <span class="ctl">
+      <label for="voice">głos</label>
+      <select id="voice"></select>
+    </span>
+
+    <span class="toggles">
+      <button id="tChunk" aria-pressed="true">człony</button>
+      <button id="tPin" aria-pressed="true">pinyin</button>
+      <button id="tPl" aria-pressed="true">polski</button>
+    </span>
+  </div>
+
+  <div class="notice" id="noVoice" hidden>
+    <strong>Nie znalazłem chińskiego głosu w tej przeglądarce.</strong>
+    macOS: <code>Ustawienia systemowe → Dostępność → Treść mówiona → Głos systemowy → Zarządzaj głosami</code>, pobierz chiński (Han, Tingting, Li-Mu).
+    Windows: <code>Ustawienia → Czas i język → Język → Dodaj język → 中文 (简体)</code> z pakietem mowy.
+    Po pobraniu <strong>zamknij i otwórz przeglądarkę</strong> — świeżo zainstalowane głosy pojawiają się dopiero po restarcie. Chrome bywa z tym oporny; Safari pokazuje systemowe głosy pewniej.
+  </div>
+
+  <p id="vCount" style="margin:.6rem 0 0;font-family:var(--font-pin);font-size:.74rem;color:var(--ink-soft);letter-spacing:.03em"></p>
+
+  <div class="custom" id="customBox" hidden>
+    <h2>Własny zestaw</h2>
+    <p>Jedno zdanie na linię. Człony rozdziel pionową kreską <code>|</code> albo zostaw przecinki — podzielę po interpunkcji. Zapisuje się w tej przeglądarce.</p>
+    <textarea id="customText" spellcheck="false" placeholder="我今天很累，所以我想休息。&#10;这条路很长 | 我们坐地铁吧"></textarea>
+    <div class="actions">
+      <button class="primary" id="customSave">Zapisz i wczytaj</button>
+      <button id="customClear">Wyczyść</button>
+    </div>
+  </div>
+
+  <ol class="sheet" id="sheet"></ol>
+
+  <footer>
+    <p><kbd>spacja</kbd> powtórz bieżące · <kbd>↓</kbd> <kbd>↑</kbd> następne, poprzednie · <kbd>Esc</kbd> stop</p>
+    <p>Otwieraj w Safari (macOS / iOS) — mowa idzie przez systemowe głosy Apple (w tym głosy Premium / Rozszerzone).</p>
+  </footer>
+</div>
+
+<script>
+/* ============ dane ============
+   Każde zdanie: { c: [[znaki, pinyin], …], pl: "polski" }
+   Podział na człony zrobiony ręcznie — granica nigdy nie wchodzi
+   między czasownik a 了/得/过 ani między liczbę a klasyfikator.      */
+
+/* AGENT: nowy zestaw dopisuj NA POCZĄTKU tablicy SETS, w tym samym formacie:
+   { id:"sMMDD", name:"MM-DD · opis", items:[ {c:[["znaki","pinyin"],…], pl:"polski"}, … ]}
+   Człony dziel ręcznie; nie rozdzielaj czasownika od 了/得/过 ani liczby od klasyfikatora. */
+const SETS = [
+{ id:"s1117", name:"11-17 · losowanie z całości", items:[
+ {c:[["我家离公司很近","Wǒ jiā lí gōngsī hěn jìn"],["所以我每天都走路去上班","suǒyǐ wǒ měi tiān dōu zǒulù qù shàngbān"]],
+  pl:"Mój dom jest bardzo blisko firmy, dlatego codziennie chodzę do pracy pieszo."},
+ {c:[["怎么去那个商店","Zěnme qù nàge shāngdiàn"],["往左走","wǎng zuǒ zǒu"],["然后进去","ránhòu jìnqu"]],
+  pl:"Jak dojść do tego sklepu? — Idź w lewo, a potem wejdź do środka."},
+ {c:[["我明天下午很忙","Wǒ míngtiān xiàwǔ hěn máng"],["你能晚上来吗","nǐ néng wǎnshang lái ma"]],
+  pl:"Jutro po południu jestem zajęty — możesz przyjść wieczorem?"},
+ {c:[["我吃完米饭以后","Wǒ chī wán mǐfàn yǐhòu"],["去做运动","qù zuò yùndòng"]],
+  pl:"Jak skończę jeść ryż, idę uprawiać sport."},
+ {c:[["这首歌很短","Zhè shǒu gē hěn duǎn"],["可是我非常喜欢","kěshì wǒ fēicháng xǐhuan"]],
+  pl:"Ta piosenka jest bardzo krótka, ale bardzo ją lubię."},
+ {c:[["我弟弟很喜欢动物","Wǒ dìdi hěn xǐhuan dòngwù"],["他家里有一只狗","tā jiā li yǒu yì zhī gǒu"]],
+  pl:"Mój młodszy brat bardzo lubi zwierzęta, w domu ma psa."},
+ {c:[["我眼睛疼","Wǒ yǎnjing téng"],["因为我看手机看了太长时间","yīnwèi wǒ kàn shǒujī kàn le tài cháng shíjiān"]],
+  pl:"Bolą mnie oczy, bo za długo patrzyłem w telefon."},
+ {c:[["我去年在这个商店","Wǒ qùnián zài zhège shāngdiàn"],["买了一些东西","mǎi le yìxiē dōngxi"]],
+  pl:"W zeszłym roku kupiłem w tym sklepie trochę rzeczy."},
+ {c:[["你能告诉我","Nǐ néng gàosu wǒ"],["这个汉字怎么写吗","zhège Hànzì zěnme xiě ma"]],
+  pl:"Możesz mi powiedzieć, jak się pisze ten znak?"},
+ {c:[["我已经喝了三杯咖啡了","Wǒ yǐjīng hē le sān bēi kāfēi le"],["但是我还很累","dànshì wǒ hái hěn lèi"]],
+  pl:"Wypiłem już trzy kawy, a dalej jestem zmęczony."},
+ {c:[["我哥哥比我大五岁","Wǒ gēge bǐ wǒ dà wǔ suì"],["他家很大","tā jiā hěn dà"]],
+  pl:"Mój starszy brat jest pięć lat starszy ode mnie i ma bardzo duży dom."},
+ {c:[["学校离火车站很远","Xuéxiào lí huǒchēzhàn hěn yuǎn"],["可是坐公共汽车只要二十分钟","kěshì zuò gōnggòng qìchē zhǐ yào èrshí fēnzhōng"]],
+  pl:"Szkoła jest daleko od dworca, ale autobusem to tylko dwadzieścia minut."},
+ {c:[["我最近很忙","Wǒ zuìjìn hěn máng"],["没时间做运动","méi shíjiān zuò yùndòng"]],
+  pl:"Ostatnio jestem bardzo zajęty i nie mam czasu na sport."},
+ {c:[["请进来","Qǐng jìnlai"],["老师已经在里面等你了","lǎoshī yǐjīng zài lǐmiàn děng nǐ le"]],
+  pl:"Proszę wejść, nauczyciel czeka na ciebie w środku."},
+ {c:[["我走路去上班","Wǒ zǒulù qù shàngbān"],["已经一年了","yǐjīng yì nián le"]],
+  pl:"Chodzę do pracy pieszo już od roku."}
+]},
+
+{ id:"s1116", name:"11-16 · 去过, 还没, 往", items:[
+ {c:[["你去过","Nǐ qù guo"],["学校旁边的那个饭店吗","xuéxiào pángbiān de nàge fàndiàn ma"]],
+  pl:"Byłeś kiedyś w tej restauracji obok szkoły?"},
+ {c:[["我哥哥还没下班","Wǒ gēge hái méi xiàbān"]],
+  pl:"Mój starszy brat jeszcze nie skończył pracy."},
+ {c:[["我两年前","Wǒ liǎng nián qián"],["第一次去日本","dì-yī cì qù Rìběn"]],
+  pl:"Dwa lata temu pierwszy raz pojechałem do Japonii."},
+ {c:[["她跳舞跳得","Tā tiàowǔ tiào de"],["比她妹妹好多了","bǐ tā mèimei hǎo duō le"]],
+  pl:"Ona tańczy o wiele lepiej niż jej młodsza siostra."},
+ {c:[["老师总是","Lǎoshī zǒngshì"],["用红色的笔写字","yòng hóngsè de bǐ xiězì"]],
+  pl:"Nauczyciel zawsze pisze czerwonym długopisem."},
+ {c:[["你能再说一次吗","Nǐ néng zài shuō yí cì ma"]],
+  pl:"Możesz powiedzieć to jeszcze raz?"},
+ {c:[["火车站旁边","Huǒchēzhàn pángbiān"],["有一个很大的商店","yǒu yí ge hěn dà de shāngdiàn"]],
+  pl:"Obok dworca kolejowego jest bardzo duży sklep."},
+ {c:[["你的书在桌子上","Nǐ de shū zài zhuōzi shang"],["在左边","zài zuǒbian"]],
+  pl:"Twoja książka leży na stole, po lewej stronie."},
+ {c:[["虽然她很累","Suīrán tā hěn lèi"],["但是她每天晚上","dànshì tā měi tiān wǎnshang"],["都去跑步","dōu qù pǎobù"]],
+  pl:"Chociaż jest bardzo zmęczona, codziennie wieczorem idzie pobiegać."},
+ {c:[["往右走","Wǎng yòu zǒu"],["然后往前走","ránhòu wǎng qián zǒu"],["机场很近","jīchǎng hěn jìn"]],
+  pl:"Idź w prawo, a potem prosto — lotnisko jest bardzo blisko."},
+ {c:[["我妻子给我买了","Wǒ qīzi gěi wǒ mǎi le"],["一块新手表","yí kuài xīn shǒubiǎo"]],
+  pl:"Moja żona kupiła mi nowy zegarek."},
+ {c:[["这种茶非常贵","Zhè zhǒng chá fēicháng guì"]],
+  pl:"Ten rodzaj herbaty jest bardzo drogi."},
+ {c:[["孩子们坐着吃鸡蛋","Háizimen zuò zhe chī jīdàn"]],
+  pl:"Dzieci siedzą i jedzą jajka."},
+ {c:[["我朋友说汉语说得","Wǒ péngyou shuō Hànyǔ shuō de"],["比我快多了","bǐ wǒ kuài duō le"]],
+  pl:"Mój kolega mówi po chińsku o wiele szybciej ode mnie."},
+ {c:[["我还没去过这个机场","Wǒ hái méi qù guo zhège jīchǎng"]],
+  pl:"Jeszcze nie byłem na tym lotnisku."},
+ {c:[["我老师的丈夫","Wǒ lǎoshī de zhàngfu"],["还没从德国回来","hái méi cóng Déguó huílai"]],
+  pl:"Mąż mojej nauczycielki jeszcze nie wrócił z Niemiec."},
+ {c:[["谁站在","Shéi zhàn zài"],["教室的门前面","jiàoshì de mén qiánmiàn"]],
+  pl:"Kto stoi przed drzwiami sali lekcyjnej?"},
+ {c:[["我给你介绍我哥哥","Wǒ gěi nǐ jièshào wǒ gēge"]],
+  pl:"Przedstawię ci mojego starszego brata."},
+ {c:[["我小的时候","Wǒ xiǎo de shíhou"],["每天都和弟弟玩","měi tiān dōu hé dìdi wán"]],
+  pl:"Kiedy byłem mały, codziennie bawiłem się z młodszym bratem."},
+ {c:[["这碗面条","Zhè wǎn miàntiáo"],["比那碗好吃多了","bǐ nà wǎn hǎochī duō le"]],
+  pl:"Ten makaron jest o wiele smaczniejszy niż tamten."}
+]},
+
+{ id:"s1114", name:"11-14 · trudniejsze, blok 5c", items:[
+ {c:[["站在门旁边的服务员","Zhàn zài mén pángbiān de fúwùyuán"],["问我们要不要再来一碗面条","wèn wǒmen yào bu yào zài lái yì wǎn miàntiáo"]],
+  pl:"Kelner, który stoi przy drzwiach, zapytał nas, czy chcemy jeszcze jedną miskę makaronu."},
+ {c:[["虽然昨天是阴天","Suīrán zuótiān shì yīntiān"],["但是孩子们在学校前面","dànshì háizimen zài xuéxiào qiánmiàn"],["玩了两个小时","wán le liǎng ge xiǎoshí"]],
+  pl:"Chociaż wczoraj był pochmurny dzień, dzieci bawiły się przed szkołą dwie godziny."},
+ {c:[["我妻子总是坐在桌子旁边","Wǒ qīzi zǒngshì zuò zài zhuōzi pángbiān"],["看报纸","kàn bàozhǐ"]],
+  pl:"Moja żona zawsze siedzi przy stole i czyta gazetę."},
+ {c:[["往前走","Wǎng qián zǒu"],["然后往右走","ránhòu wǎng yòu zǒu"],["教室在左边的门旁边","jiàoshì zài zuǒbian de mén pángbiān"]],
+  pl:"Idź prosto, potem w prawo — sala lekcyjna jest obok drzwi po lewej stronie."},
+ {c:[["机场比火车站远多了","Jīchǎng bǐ huǒchēzhàn yuǎn duō le"],["所以我们要坐公共汽车","suǒyǐ wǒmen yào zuò gōnggòng qìchē"]],
+  pl:"Lotnisko jest o wiele dalej niż dworzec kolejowy, dlatego musimy jechać autobusem."},
+ {c:[["老师回答了我的问题","Lǎoshī huídá le wǒ de wèntí"],["但是我没听清楚","dànshì wǒ méi tīng qīngchu"],["他说了什么","tā shuō le shénme"]],
+  pl:"Nauczyciel odpowiedział na moje pytanie, ale nie dosłyszałem, co powiedział."},
+ {c:[["我姐姐的丈夫","Wǒ jiějie de zhàngfu"],["打篮球打得","dǎ lánqiú dǎ de"],["比我好多了","bǐ wǒ hǎo duō le"]],
+  pl:"Mąż mojej starszej siostry gra w koszykówkę o wiele lepiej ode mnie."},
+ {c:[["我想给你介绍","Wǒ xiǎng gěi nǐ jièshào"],["坐在右边的那个女人","zuò zài yòubian de nàge nǚrén"]],
+  pl:"Chcę ci przedstawić tę kobietę, która siedzi po prawej stronie."},
+ {c:[["这种西瓜比那种好吃","Zhè zhǒng xīguā bǐ nà zhǒng hǎochī"],["但是贵多了","dànshì guì duō le"]],
+  pl:"Ten rodzaj arbuza jest smaczniejszy niż tamten, ale o wiele droższy."},
+ {c:[["我小的时候","Wǒ xiǎo de shíhou"],["妈妈总是带我去公园玩","māma zǒngshì dài wǒ qù gōngyuán wán"]],
+  pl:"Kiedy byłem mały, mama zawsze zabierała mnie do parku."},
+ {c:[["我忘了带铅笔","Wǒ wàng le dài qiānbǐ"],["所以用朋友的笔写","suǒyǐ yòng péngyou de bǐ xiě"]],
+  pl:"Zapomniałem wziąć ołówka, więc pisałem długopisem kolegi."},
+ {c:[["欢迎","Huānyíng"],["请进来坐","qǐng jìnlai zuò"],["咖啡已经在桌子上了","kāfēi yǐjīng zài zhuōzi shang le"]],
+  pl:"Witamy! Proszę wejść i usiąść — kawa już stoi na stole."},
+ {c:[["这个机场我只去过一次","Zhège jīchǎng wǒ zhǐ qù guo yí cì"],["是两年前","shì liǎng nián qián"]],
+  pl:"Na tym lotnisku byłem tylko raz, dwa lata temu."},
+ {c:[["我买了两公斤羊肉","Wǒ mǎi le liǎng gōngjīn yángròu"],["和十个鸡蛋","hé shí ge jīdàn"],["因为明天朋友们来我家","yīnwèi míngtiān péngyoumen lái wǒ jiā"]],
+  pl:"Kupiłem dwa kilogramy baraniny i dziesięć jajek, bo jutro przychodzą do nas koledzy."},
+ {c:[["他已经坐着等他妻子","Tā yǐjīng zuò zhe děng tā qīzi"],["等了半个小时了","děng le bàn ge xiǎoshí le"]],
+  pl:"On siedzi i czeka na żonę już od pół godziny."},
+ {c:[["今天是晴天","Jīntiān shì qíngtiān"],["带孩子们出去玩吧","dài háizimen chūqu wán ba"]],
+  pl:"Dziś jest słoneczny dzień — weźmy dzieci i chodźmy pobawić się na zewnątrz."},
+ {c:[["这条路非常长","Zhè tiáo lù fēicháng cháng"],["坐公共汽车要一个小时","zuò gōnggòng qìchē yào yí ge xiǎoshí"]],
+  pl:"Ta droga jest bardzo długa, autobusem jedzie się godzinę."},
+ {c:[["你没回答我","Nǐ méi huídá wǒ"],["是因为没听懂我的问题吗","shì yīnwèi méi tīngdǒng wǒ de wèntí ma"]],
+  pl:"Nie odpowiedziałeś mi, bo nie zrozumiałeś mojego pytania?"},
+ {c:[["帮助我找到书的孩子","Bāngzhù wǒ zhǎodào shū de háizi"],["坐在教室里门旁边","zuò zài jiàoshì li mén pángbiān"]],
+  pl:"W sali lekcyjnej obok drzwi siedzi dziecko, które pomogło mi znaleźć książkę."},
+ {c:[["我妻子起床起得比我早","Wǒ qīzi qǐchuáng qǐ de bǐ wǒ zǎo"],["总是给我做早饭","zǒngshì gěi wǒ zuò zǎofàn"]],
+  pl:"Moja żona wstaje wcześniej ode mnie i zawsze robi mi śniadanie."}
+]},
+
+{ id:"s1113", name:"11-13 · kierunki i miejsca", items:[
+ {c:[["老师站在教室前面","Lǎoshī zhàn zài jiàoshì qiánmiàn"],["和我妻子说话","hé wǒ qīzi shuōhuà"]],
+  pl:"Nauczyciel stoi przed salą lekcyjną i rozmawia z moją żoną."},
+ {c:[["昨天是阴天","Zuótiān shì yīntiān"],["所以我没出去跑步","suǒyǐ wǒ méi chūqu pǎobù"]],
+  pl:"Wczoraj był pochmurny dzień, dlatego nie poszedłem pobiegać."},
+ {c:[["机场旁边","Jīchǎng pángbiān"],["有一个很大的酒店","yǒu yí ge hěn dà de jiǔdiàn"]],
+  pl:"Obok lotniska jest bardzo duży hotel."},
+ {c:[["这个服务员很好","Zhège fúwùyuán hěn hǎo"],["他帮了我很多","tā bāng le wǒ hěn duō"]],
+  pl:"Ten kelner jest bardzo miły — dużo mi pomógł."},
+ {c:[["往前走","Wǎng qián zǒu"],["然后往左走","ránhòu wǎng zuǒ zǒu"],["门在右边","mén zài yòubian"]],
+  pl:"Idź prosto, potem w lewo — drzwi są po prawej stronie."},
+ {c:[["我忘了带报纸","Wǒ wàng le dài bàozhǐ"],["我能看你的吗","wǒ néng kàn nǐ de ma"]],
+  pl:"Zapomniałem wziąć gazety, mogę przeczytać twoją?"},
+ {c:[["我姐姐总是","Wǒ jiějie zǒngshì"],["带孩子们去电影院","dài háizimen qù diànyǐngyuàn"]],
+  pl:"Moja starsza siostra zawsze zabiera dzieci do kina."},
+ {c:[["这条路比那条更长","Zhè tiáo lù bǐ nà tiáo gèng cháng"]],
+  pl:"Ta droga jest o wiele dłuższa niż tamta."},
+ {c:[["孩子们坐着吃西瓜","Háizimen zuò zhe chī xīguā"]],
+  pl:"Dzieci siedzą i jedzą arbuza."},
+ {c:[["我朋友上个星期","Wǒ péngyou shàng ge xīngqī"],["给我介绍了他的妻子","gěi wǒ jièshào le tā de qīzi"]],
+  pl:"Mój kolega przedstawił mi w zeszłym tygodniu swoją żonę."},
+ {c:[["我买了两公斤鸡蛋","Wǒ mǎi le liǎng gōngjīn jīdàn"],["明天准备做面条","míngtiān zhǔnbèi zuò miàntiáo"]],
+  pl:"Kupiłem dwa kilogramy jajek — jutro chcę zrobić makaron."},
+ {c:[["我没听清楚","Wǒ méi tīng qīngchu"],["服务员说什么","fúwùyuán shuō shénme"]],
+  pl:"Nie dosłyszałem, co powiedział kelner."},
+ {c:[["虽然我起床很早","Suīrán wǒ qǐchuáng hěn zǎo"],["但是九点才到公司","dànshì jiǔ diǎn cái dào gōngsī"]],
+  pl:"Chociaż wstałem bardzo wcześnie, do pracy dotarłem dopiero o dziewiątej."},
+ {c:[["教室里没有人","Jiàoshì li méiyǒu rén"]],
+  pl:"W sali lekcyjnej nie ma nikogo."},
+ {c:[["我老师的丈夫是医生","Wǒ lǎoshī de zhàngfu shì yīshēng"]],
+  pl:"Mąż mojej nauczycielki jest lekarzem."}
+]},
+
+{ id:"s1109", name:"11-09 · domknięcie HSK2", items:[
+ {c:[["服务员问我们","Fúwùyuán wèn wǒmen"],["要不要再来一碗面条","yào bu yào zài lái yì wǎn miàntiáo"]],
+  pl:"Kelner zapytał nas, czy chcemy jeszcze jedną miskę makaronu."},
+ {c:[["我妻子每天早上","Wǒ qīzi měi tiān zǎoshang"],["都看报纸","dōu kàn bàozhǐ"]],
+  pl:"Moja żona codziennie rano czyta gazetę."},
+ {c:[["今天天气非常好","Jīntiān tiānqì fēicháng hǎo"],["昨天是阴天","zuótiān shì yīntiān"]],
+  pl:"Dziś jest bardzo ładna pogoda, a wczoraj było pochmurno."},
+ {c:[["机场离我家很远","Jīchǎng lí wǒ jiā hěn yuǎn"],["要坐公共汽车","yào zuò gōnggòng qìchē"]],
+  pl:"Lotnisko jest bardzo daleko od mojego domu — trzeba jechać autobusem."},
+ {c:[["你能帮助我吗","Nǐ néng bāngzhù wǒ ma"],["我不懂这个问题","wǒ bù dǒng zhège wèntí"]],
+  pl:"Możesz mi pomóc? Nie rozumiem tego pytania."},
+ {c:[["老师进教室","Lǎoshī jìn jiàoshì"],["然后关门了","ránhòu guān mén le"]],
+  pl:"Nauczyciel wszedł do sali i zamknął drzwi."},
+ {c:[["我家旁边","Wǒ jiā pángbiān"],["有一条很长的路","yǒu yì tiáo hěn cháng de lù"]],
+  pl:"Obok mojego domu jest bardzo długa droga."},
+ {c:[["左边是饭店","Zuǒbian shì fàndiàn"],["右边是电影院","yòubian shì diànyǐngyuàn"]],
+  pl:"Po lewej stronie jest restauracja, a po prawej kino."},
+ {c:[["我想给你介绍","Wǒ xiǎng gěi nǐ jièshào"],["我丈夫","wǒ zhàngfu"]],
+  pl:"Chcę ci przedstawić mojego męża."},
+ {c:[["你没回答我的问题","Nǐ méi huídá wǒ de wèntí"]],
+  pl:"Nie odpowiedziałeś na moje pytanie."},
+ {c:[["我买了两公斤羊肉","Wǒ mǎi le liǎng gōngjīn yángròu"],["和一个西瓜","hé yí ge xīguā"]],
+  pl:"Kupiłem dwa kilogramy baraniny i jednego arbuza."},
+ {c:[["孩子们在学校前面玩","Háizimen zài xuéxiào qiánmiàn wán"]],
+  pl:"Dzieci bawią się przed szkołą."},
+ {c:[["往前走","Wǎng qián zǒu"],["然后往左走","ránhòu wǎng zuǒ zǒu"]],
+  pl:"Idź prosto, a potem w lewo."},
+ {c:[["他坐着看报纸","Tā zuò zhe kàn bàozhǐ"]],
+  pl:"On siedzi i czyta gazetę."},
+ {c:[["我忘了带铅笔","Wǒ wàng le dài qiānbǐ"]],
+  pl:"Zapomniałem wziąć ze sobą ołówka."},
+ {c:[["虽然很冷","Suīrán hěn lěng"],["但是我想跑步","dànshì wǒ xiǎng pǎobù"]],
+  pl:"Chociaż jest bardzo zimno, i tak chcę pobiegać."},
+ {c:[["我没听清楚","Wǒ méi tīng qīngchu"],["请再说一次","qǐng zài shuō yí cì"]],
+  pl:"Nie dosłyszałem wyraźnie — powiedz proszę jeszcze raz."},
+ {c:[["这种咖啡比那种好喝","Zhè zhǒng kāfēi bǐ nà zhǒng hǎohē"],["可是贵多了","kěshì guì duō le"]],
+  pl:"Ten rodzaj kawy jest smaczniejszy niż tamten, ale o wiele droższy."},
+ {c:[["欢迎","Huānyíng"],["请进来","qǐng jìnlai"]],
+  pl:"Witamy, proszę wejść!"},
+ {c:[["我妻子总是用笔写字","Wǒ qīzi zǒngshì yòng bǐ xiě zì"],["我更喜欢用铅笔","wǒ gèng xǐhuan yòng qiānbǐ"]],
+  pl:"Moja żona zawsze pisze długopisem, a ja wolę ołówek."}
+]},
+
+{ id:"s1107", name:"11-07 · kawa, makaron, zegarek", items:[
+ {c:[["咖啡很好喝","Kāfēi hěn hǎohē"],["但是牛奶太冷了","dànshì niúnǎi tài lěng le"]],
+  pl:"Kawa jest bardzo smaczna, ale mleko było za zimne."},
+ {c:[["我在饭店前面","Wǒ zài fàndiàn qiánmiàn"],["等了他半个小时","děng le tā bàn ge xiǎoshí"],["最后自己去了","zuìhòu zìjǐ qù le"]],
+  pl:"Czekałem na niego przed restauracją pół godziny, w końcu poszedłem sam."},
+ {c:[["明天是我妹妹的生日","Míngtiān shì wǒ mèimei de shēngrì"],["我想送她一块手表","wǒ xiǎng sòng tā yí kuài shǒubiǎo"]],
+  pl:"Jutro są urodziny mojej młodszej siostry — chcę kupić jej zegarek."},
+ {c:[["我朋友卖了旧自行车","Wǒ péngyou mài le jiù zìxíngchē"],["因为他买了一辆新的","yīnwèi tā mǎi le yí liàng xīn de"]],
+  pl:"Mój kolega sprzedał stary rower, bo kupił nowy."},
+ {c:[["我很累","Wǒ hěn lèi"],["下班以后","xiàbān yǐhòu"],["我只想休息","wǒ zhǐ xiǎng xiūxi"]],
+  pl:"Jestem bardzo zmęczony, po pracy chcę tylko odpocząć."},
+ {c:[["这个老师叫什么名字","Zhège lǎoshī jiào shénme míngzi"],["我忘了他的姓","wǒ wàng le tā de xìng"]],
+  pl:"Jak nazywa się ten nauczyciel? Zapomniałem jego nazwiska."},
+ {c:[["这种面条比那种好吃","Zhè zhǒng miàntiáo bǐ nà zhǒng hǎochī"],["但是更贵","dànshì gèng guì"]],
+  pl:"Ten makaron jest smaczniejszy niż tamten, ale droższy."},
+ {c:[["我生病的时候","Wǒ shēngbìng de shíhou"],["我妈妈总是","wǒ māma zǒngshì"],["给我做面条儿","gěi wǒ zuò miàntiáor"]],
+  pl:"Kiedy jestem chory, mama zawsze robi mi makaron."},
+ {c:[["她喝咖啡喝得","Tā hē kāfēi hē de"],["比我喝牛奶喝得快","bǐ wǒ hē niúnǎi hē de kuài"]],
+  pl:"Ona pije kawę szybciej, niż ja piję mleko."},
+ {c:[["这条路很长","Zhè tiáo lù hěn cháng"],["我们坐地铁吧","wǒmen zuò dìtiě ba"]],
+  pl:"Ta droga jest bardzo długa — pojedźmy metrem."},
+ {c:[["我刚买了这块手表","Wǒ gāng mǎi le zhè kuài shǒubiǎo"],["这块比那块更贵","zhè kuài bǐ nà kuài gèng guì"]],
+  pl:"Dopiero co kupiłem ten zegarek, jest o wiele droższy niż tamten."},
+ {c:[["我下个星期放三天假","Wǒ xià ge xīngqī fàng sān tiān jià"],["我想在家休息","wǒ xiǎng zài jiā xiūxi"]],
+  pl:"W przyszłym tygodniu mam trzy dni wolnego, chcę odpocząć w domu."},
+ {c:[["他眼睛和头都疼","Tā yǎnjing hé tóu dōu téng"],["所以他今天没去上班","suǒyǐ tā jīntiān méi qù shàngbān"]],
+  pl:"Bolą go oczy i głowa, dlatego dziś nie poszedł do pracy."},
+ {c:[["这是我第二次","Zhè shì wǒ dì-èr cì"],["忘了她的生日","wàng le tā de shēngrì"]],
+  pl:"To drugi raz, kiedy zapomniałem o jej urodzinach."},
+ {c:[["外面很冷","Wàimiàn hěn lěng"],["穿一件新衣服吧","chuān yí jiàn xīn yīfu ba"]],
+  pl:"Na zewnątrz jest bardzo zimno — załóż nowe ubranie."}
+]},
+
+{ id:"s1103", name:"11-03 · porównania i 第一次", items:[
+ {c:[["我两年前","Wǒ liǎng nián qián"],["坐火车去过德国","zuò huǒchē qù guo Déguó"],["那是我第一次去","nà shì wǒ dì-yī cì qù"]],
+  pl:"Dwa lata temu pojechałem pociągiem do Niemiec — to był mój pierwszy raz."},
+ {c:[["这件红色的衣服","Zhè jiàn hóngsè de yīfu"],["比那件黑色的贵多了","bǐ nà jiàn hēisè de guì duō le"]],
+  pl:"To czerwone ubranie jest o wiele droższe niż tamto czarne."},
+ {c:[["我工作以后","Wǒ gōngzuò yǐhòu"],["总是跑两个小时步","zǒngshì pǎo liǎng ge xiǎoshí bù"]],
+  pl:"Po pracy zawsze biegam dwie godziny."},
+ {c:[["他打篮球打得","Tā dǎ lánqiú dǎ de"],["比游泳游得好","bǐ yóuyǒng yóu de hǎo"]],
+  pl:"On gra w koszykówkę lepiej, niż pływa."},
+ {c:[["心情不好的时候","Xīnqíng bù hǎo de shíhou"],["我什么都不想做","wǒ shénme dōu bù xiǎng zuò"]],
+  pl:"Kiedy mam zły nastrój, nic mi się nie chce robić."},
+ {c:[["我忘了","Wǒ wàng le"],["他的考试几点开始","tā de kǎoshì jǐ diǎn kāishǐ"]],
+  pl:"Zapomniałem, o której zaczyna się jego egzamin."},
+ {c:[["我眼睛和头都疼","Wǒ yǎnjing hé tóu dōu téng"],["我想吃药","wǒ xiǎng chī yào"]],
+  pl:"Bolą mnie oczy i głowa, chcę wziąć lekarstwo."},
+ {c:[["这个电影","Zhège diànyǐng"],["比那本书更有意思","bǐ nà běn shū gèng yǒu yìsi"]],
+  pl:"Ten film jest o wiele ciekawszy niż tamta książka."},
+ {c:[["我刚从中国回来","Wǒ gāng cóng Zhōngguó huílai"],["我很累","wǒ hěn lèi"]],
+  pl:"Dopiero co wróciłem z Chin i jestem bardzo zmęczony."},
+ {c:[["这是我第三次","Zhè shì wǒ dì-sān cì"],["忘了她的名字","wàng le tā de míngzi"]],
+  pl:"To już trzeci raz, kiedy zapomniałem jej imienia."}
+]},
+
+{ id:"s1102", name:"11-02 · codzienność", items:[
+ {c:[["我下班后","Wǒ xiàbān hòu"],["总是洗澡","zǒngshì xǐzǎo"],["然后吃晚餐","ránhòu chī wǎncān"]],
+  pl:"Po pracy zawsze najpierw się kąpię, a potem jem kolację."},
+ {c:[["这是我第二次","Zhè shì wǒ dì-èr cì"],["忘了他的名字","wàng le tā de míngzi"]],
+  pl:"To już drugi raz, kiedy zapomniałem jego imienia."},
+ {c:[["这辆黑色的自行车","Zhè liàng hēisè de zìxíngchē"],["比那辆红色的更贵","bǐ nà liàng hóngsè de gèng guì"]],
+  pl:"Ten czarny rower jest o wiele droższy niż tamten czerwony."},
+ {c:[["我生病的时候","Wǒ shēngbìng de shíhou"],["什么都不想吃","shénme dōu bù xiǎng chī"]],
+  pl:"Kiedy jestem chory, nic mi się nie chce jeść."},
+ {c:[["他写汉字写得","Tā xiě Hànzì xiě de"],["比说汉语说得好","bǐ shuō Hànyǔ shuō de hǎo"]],
+  pl:"On pisze znaki ładniej, niż mówi."},
+ {c:[["对不起","Duìbuqǐ"],["我没听清楚","wǒ méi tīng qīngchu"],["请说得慢一点儿","qǐng shuō de màn yìdiǎnr"]],
+  pl:"Przepraszam, nie dosłyszałem — mów proszę trochę wolniej."},
+ {c:[["我的房间很小","Wǒ de fángjiān hěn xiǎo"],["但是里面很漂亮","dànshì lǐmiàn hěn piàoliang"]],
+  pl:"Mój pokój jest mały, ale w środku jest bardzo ładny."},
+ {c:[["我昨天两点才睡觉","Wǒ zuótiān liǎng diǎn cái shuìjiào"],["所以我眼睛疼","suǒyǐ wǒ yǎnjing téng"]],
+  pl:"Wczoraj poszedłem spać dopiero o drugiej, dlatego dziś bolą mnie oczy."},
+ {c:[["吃药后","Chī yào hòu"],["我身体好多了","wǒ shēntǐ hǎo duō le"]],
+  pl:"Po wzięciu lekarstwa czuję się dużo lepiej."},
+ {c:[["这是我第一次","Zhè shì wǒ dì-yī cì"],["在这个饭店吃饭","zài zhège fàndiàn chī fàn"]],
+  pl:"To pierwszy raz, kiedy jestem w tej restauracji."}
+]}
+];
+
+const CUSTOM_ID = "custom";
+
+/* ---- automatyczny podział dla własnego tekstu ---- */
+const BREAK_AFTER = /[，,。！？；、!?;]/;
+function autoChunk(line){
+  if(line.includes("|")) return line.split("|").map(s=>s.trim()).filter(Boolean);
+  const out=[]; let buf="";
+  for(const ch of line){
+    if(BREAK_AFTER.test(ch)){ if(buf.trim()) out.push(buf.trim()); buf=""; }
+    else buf+=ch;
+  }
+  if(buf.trim()) out.push(buf.trim());
+  return out.length?out:[line];
+}
+function loadCustom(){
+  let raw=""; try{ raw = localStorage.getItem("tw:custom")||""; }catch(_){}
+  if(!raw.trim()) return null;
+  const items = raw.split("\n").map(l=>l.trim()).filter(Boolean).map(line=>{
+    const parts = autoChunk(line);
+    return { c: parts.map(p=>[p,""]), pl:"" };
+  });
+  return items.length ? {id:CUSTOM_ID, name:"własny zestaw", items} : null;
+}
+
+/* ============ stan ============ */
+const sheet=document.getElementById('sheet');
+const setSel=document.getElementById('setSel');
+let activeSet=null, rows=[], cur=0, drilling=false, raf=null;
+
+function allSets(){
+  const c = loadCustom();
+  return c ? SETS.concat([c]) : SETS;
+}
+function fillSetSelect(){
+  const prev = setSel.value;
+  setSel.innerHTML="";
+  allSets().forEach(s=>{
+    const o=document.createElement('option'); o.value=s.id; o.textContent=s.name; setSel.appendChild(o);
+  });
+  const o=document.createElement('option'); o.value="__new"; o.textContent="+ własny zestaw…"; setSel.appendChild(o);
+  if(prev && [...setSel.options].some(x=>x.value===prev)) setSel.value=prev;
+}
+
+function render(set){
+  stopAll();
+  activeSet=set; cur=0; sheet.innerHTML=""; rows=[];
+  set.items.forEach((it,i)=>{
+    const li=document.createElement('li'); li.className='row';
+    const han=document.createElement('div'); han.className='han';
+    const pin=document.createElement('div'); pin.className='pin';
+    it.c.forEach((pair,k)=>{
+      if(k){ const s=document.createElement('span'); s.className='sep'; s.textContent='·'; han.appendChild(s);
+             const s2=document.createElement('span'); s2.className='sep'; s2.textContent='·'; pin.appendChild(s2); }
+      const a=document.createElement('span'); a.className='ck'; a.dataset.k=k; a.textContent=pair[0];
+      a.setAttribute('role','button'); a.tabIndex=0; han.appendChild(a);
+      const b=document.createElement('span'); b.className='ck'; b.dataset.k=k; b.textContent=pair[1]; pin.appendChild(b);
+    });
+    const pl=document.createElement('div'); pl.className='pl'; pl.textContent=it.pl;
+    const num=document.createElement('div'); num.className='num'; num.textContent=String(i+1).padStart(2,'0');
+    num.setAttribute('role','button'); num.tabIndex=0; num.title="odtwórz całe zdanie";
+    const ctl=document.createElement('div'); ctl.className='rowctl';
+    ctl.innerHTML='<button data-act="whole">całe</button><button data-act="parts">po członach</button><button data-act="slow">wolno</button>';
+    const gapEl=document.createElement('div'); gapEl.className='gap'; gapEl.innerHTML='<i></i>';
+    const body=document.createElement('div'); body.className='body';
+    body.append(han,pin,pl,ctl,gapEl);
+    li.append(num,body); sheet.appendChild(li); rows.push(li);
+  });
+  applyToggles(); mark(0);
+}
+
+/* ============ mowa ============ */
+const synth=window.speechSynthesis;
+let voices=[],chosen=null;
+const voiceSel=document.getElementById('voice'), notice=document.getElementById('noVoice');
+const isZh = v => /^(zh|cmn|yue|wuu)/i.test(v.lang||'');
+function loadVoices(){
+  const got=(synth&&synth.getVoices()||[]).slice();
+  if(!got.length) return;
+  voices=got;
+  const zh=voices.filter(isZh), rest=voices.filter(v=>!isZh(v));
+  const keep=voiceSel.value;
+  voiceSel.innerHTML=""; voiceSel.disabled=false;
+  notice.hidden = zh.length>0;
+  const mk=(list,label)=>{
+    if(!list.length) return;
+    const g=document.createElement('optgroup'); g.label=label;
+    list.forEach(v=>{ const o=document.createElement('option');
+      o.value=String(voices.indexOf(v)); o.textContent=v.name+' · '+v.lang; g.appendChild(o); });
+    voiceSel.appendChild(g);
+  };
+  mk(zh,'chińskie ('+zh.length+')');
+  mk(rest,'pozostałe ('+rest.length+')');
+  let pick=-1;
+  try{ const s=localStorage.getItem('tw:voice');
+    if(s) pick=voices.findIndex(v=>(v.voiceURI||v.name)===s); }catch(_){}
+  if(pick<0 && keep && voices[+keep]) pick=+keep;
+  if(pick<0) pick=voices.findIndex(v=>isZh(v) && /premium|高级/i.test(v.name));
+  if(pick<0) pick=voices.findIndex(v=>isZh(v) && /enhanced|rozszerzon|ulepszon|优质/i.test(v.name));
+  if(pick<0) pick=voices.findIndex(v=>/zh[-_]CN/i.test(v.lang||''));
+  if(pick<0 && zh.length) pick=voices.indexOf(zh[0]);
+  if(pick<0) pick=0;
+  voiceSel.value=String(pick); chosen=voices[pick];
+  const d=document.getElementById('vCount');
+  if(d) d.textContent=voices.length+' głosów w przeglądarce, w tym '+zh.length+' chińskich';
+}
+if(synth){
+  loadVoices();
+  [300,1200,3000].forEach(t=>setTimeout(loadVoices,t));
+  if(typeof synth.addEventListener==='function') synth.addEventListener('voiceschanged',loadVoices);
+}
+voiceSel.addEventListener('change',()=>{
+  chosen=voices[voiceSel.value];
+  try{ localStorage.setItem('tw:voice',(chosen&&(chosen.voiceURI||chosen.name))||''); }catch(_){}
+});
+
+const rate=document.getElementById('rate'),gap=document.getElementById('gap');
+const rateVal=document.getElementById('rateVal'),gapVal=document.getElementById('gapVal');
+rate.addEventListener('input',()=>rateVal.textContent=(+rate.value).toFixed(2)+'×');
+gap.addEventListener('input',()=>gapVal.textContent=(+gap.value).toFixed(1)+' s');
+
+function speak(text,slow){
+  return new Promise(res=>{
+    if(!synth){ res(); return; }
+    const u=new SpeechSynthesisUtterance(text);
+    if(chosen) u.voice=chosen;
+    u.lang=chosen?chosen.lang:'zh-CN';
+    u.rate=slow?Math.max(.35,+rate.value-.25):+rate.value;
+    u.onend=res; u.onerror=res;
+    synth.speak(u);
+  });
+}
+function wait(ms,rowEl){
+  return new Promise(res=>{
+    if(ms<50){ res(); return; }
+    const bar=rowEl.querySelector('.gap i'); rowEl.classList.add('waiting');
+    const t0=performance.now();
+    cancelAnimationFrame(raf);
+    (function step(now){
+      const p=Math.min(1,(now-t0)/ms); bar.style.width=(p*100)+'%';
+      if(p<1) raf=requestAnimationFrame(step);
+      else { rowEl.classList.remove('waiting'); bar.style.width='0'; res(); }
+    })(t0);
+  });
+}
+function mark(i){
+  rows.forEach((r,j)=>{ r.classList.toggle('active',j===i); if(j!==i) r.classList.remove('waiting'); });
+  cur=i; const r=rows[i]; if(!r) return;
+  const t=r.getBoundingClientRect().top;
+  if(t<90||t>window.innerHeight-120) r.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function lit(i,k){
+  rows.forEach(r=>r.querySelectorAll('.ck').forEach(e=>e.classList.remove('lit')));
+  if(i==null||k==null) return;
+  rows[i].querySelectorAll('.ck[data-k="'+k+'"]').forEach(e=>e.classList.add('lit'));
+}
+const whole=i=>activeSet.items[i].c.map(p=>p[0]).join('，');
+
+async function playWhole(i,slow){ mark(i); lit(null); await speak(whole(i),slow); rows[i].classList.add('done'); }
+async function playParts(i,slow,pauseRatio){
+  mark(i);
+  const cs=activeSet.items[i].c;
+  for(let k=0;k<cs.length;k++){
+    if(!running) return;
+    lit(i,k); await speak(cs[k][0],slow);
+    if(!running) return;
+    if(k<cs.length-1) await wait((+gap.value)*1000*(pauseRatio??.7),rows[i]);
+  }
+  lit(null); rows[i].classList.add('done');
+}
+
+let running=false;
+async function drillFrom(start){
+  running=true; drilling=true;
+  for(let i=start;i<rows.length;i++){
+    if(!running) break;
+    if(chunkOn && activeSet.items[i].c.length>1){
+      await playParts(i,false,.7);
+      if(!running) break;
+      await wait((+gap.value)*1000*.5,rows[i]);
+      if(!running) break;
+      await playWhole(i,false);
+    } else {
+      await playWhole(i,false);
+    }
+    if(!running) break;
+    await wait((+gap.value)*1000,rows[i]);
+  }
+  running=false; drilling=false; lit(null);
+}
+function stopAll(){
+  running=false; drilling=false;
+  cancelAnimationFrame(raf);
+  if(synth) synth.cancel();
+  rows.forEach(r=>{ r.classList.remove('waiting'); const b=r.querySelector('.gap i'); if(b) b.style.width='0'; });
+  lit(null);
+}
+
+document.getElementById('drill').addEventListener('click',()=>{ stopAll(); setTimeout(()=>drillFrom(0),60); });
+document.getElementById('stop').addEventListener('click',stopAll);
+
+sheet.addEventListener('click',async e=>{
+  const row=e.target.closest('.row'); if(!row) return;
+  const i=rows.indexOf(row);
+  if(e.target.classList.contains('ck')){
+    stopAll(); running=true; mark(i); const k=+e.target.dataset.k;
+    lit(i,k); await speak(activeSet.items[i].c[k][0],false); lit(null); running=false; return;
+  }
+  if(e.target.classList.contains('num')){ stopAll(); running=true; await playWhole(i,false); running=false; return; }
+  const act=e.target.dataset.act; if(!act) return;
+  stopAll(); running=true;
+  if(act==='whole') await playWhole(i,false);
+  else if(act==='slow') await playWhole(i,true);
+  else if(act==='parts') await playParts(i,false,.8);
+  running=false;
+});
+sheet.addEventListener('keydown',e=>{
+  if(e.key!==' '&&e.key!=='Enter') return;
+  if(e.target.classList.contains('ck')||e.target.classList.contains('num')){ e.preventDefault(); e.target.click(); }
+});
+
+/* ============ przełączniki ============ */
+let chunkOn=true, pinOn=true, plOn=true;
+function store(k,v){ try{ localStorage.setItem(k,String(v)); }catch(_){} }
+function read(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:v==='true'; }catch(_){ return d; } }
+chunkOn=read('tw:chunk',true); pinOn=read('tw:pin',true); plOn=read('tw:pl',true);
+
+function applyToggles(){
+  document.body.classList.toggle('chunked',chunkOn);
+  document.getElementById('tChunk').setAttribute('aria-pressed',String(chunkOn));
+  document.getElementById('tPin').setAttribute('aria-pressed',String(pinOn));
+  document.getElementById('tPl').setAttribute('aria-pressed',String(plOn));
+  rows.forEach(r=>{
+    r.querySelector('.pin').classList.toggle('hidden-line',!pinOn);
+    r.querySelector('.pl').classList.toggle('hidden-line',!plOn);
+  });
+}
+document.getElementById('tChunk').addEventListener('click',()=>{ chunkOn=!chunkOn; store('tw:chunk',chunkOn); applyToggles(); });
+document.getElementById('tPin').addEventListener('click',()=>{ pinOn=!pinOn; store('tw:pin',pinOn); applyToggles(); });
+document.getElementById('tPl').addEventListener('click',()=>{ plOn=!plOn; store('tw:pl',plOn); applyToggles(); });
+
+/* ============ własny zestaw ============ */
+const box=document.getElementById('customBox'), ta=document.getElementById('customText');
+setSel.addEventListener('change',()=>{
+  if(setSel.value==='__new'){
+    box.hidden=false;
+    try{ ta.value=localStorage.getItem('tw:custom')||''; }catch(_){}
+    ta.focus(); return;
+  }
+  box.hidden=true;
+  const s=allSets().find(x=>x.id===setSel.value);
+  if(s){ render(s); store('tw:set',setSel.value); }
+});
+document.getElementById('customSave').addEventListener('click',()=>{
+  try{ localStorage.setItem('tw:custom',ta.value); }catch(_){}
+  fillSetSelect(); setSel.value=CUSTOM_ID; box.hidden=true;
+  const c=loadCustom(); if(c) render(c);
+});
+document.getElementById('customClear').addEventListener('click',()=>{
+  ta.value=''; try{ localStorage.removeItem('tw:custom'); }catch(_){}
+  fillSetSelect(); setSel.value=SETS[0].id; box.hidden=true; render(SETS[0]);
+});
+
+/* ============ klawiatura ============ */
+document.addEventListener('keydown',async e=>{
+  if(e.target.matches('input,select,button,textarea,.ck,.num')) return;
+  if(e.key===' '){ e.preventDefault(); stopAll(); running=true; await playWhole(cur,false); running=false; }
+  else if(e.key==='ArrowDown'){ e.preventDefault(); stopAll(); running=true; await playWhole(Math.min(rows.length-1,cur+1),false); running=false; }
+  else if(e.key==='ArrowUp'){ e.preventDefault(); stopAll(); running=true; await playWhole(Math.max(0,cur-1),false); running=false; }
+  else if(e.key==='Escape'){ stopAll(); }
+});
+
+/* ============ start ============ */
+fillSetSelect();
+let startId=SETS[0].id;
+try{ const s=localStorage.getItem('tw:set'); if(s&&allSets().some(x=>x.id===s)) startId=s; }catch(_){}
+setSel.value=startId;
+render(allSets().find(x=>x.id===startId)||SETS[0]);
+</script>
+
+</body></html>
