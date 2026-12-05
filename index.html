@@ -201,6 +201,39 @@ footer p{margin:.5rem 0 0}
    { id:"sMMDD", name:"MM-DD · opis", items:[ {c:[["znaki","pinyin"],…], pl:"polski"}, … ]}
    Człony dziel ręcznie; nie rozdzielaj czasownika od 了/得/过 ani liczby od klasyfikatora. */
 const SETS = [
+{ id:"s1205", name:"12-05 · czytanki 01–07", items:[
+ {c:[["天气太冷","Tiānqì tài lěng"],["还刮风","hái guāfēng"],["他感冒发烧了","tā gǎnmào fāshāo le"],["身体很不舒服","shēntǐ hěn bù shūfu"]],
+  pl:"Pogoda jest za zimna i jeszcze wieje wiatr, on się przeziębił i ma gorączkę, źle się czuje."},
+ {c:[["医生帮他检查以后说","Yīshēng bāng tā jiǎnchá yǐhòu shuō"],["健康比工作更重要","jiànkāng bǐ gōngzuò gèng zhòngyào"],["他应该在家多休息","tā yīnggāi zài jiā duō xiūxi"]],
+  pl:"Po zbadaniu go lekarz powiedział, że zdrowie jest ważniejsze niż praca i powinien więcej odpoczywać w domu."},
+ {c:[["别担心","Bié dānxīn"],["明天我一定早一点儿起床","míngtiān wǒ yídìng zǎo yìdiǎnr qǐchuáng"],["上班不会迟到","shàngbān bú huì chídào"]],
+  pl:"Nie martw się, jutro na pewno wstanę trochę wcześniej i nie spóźnię się do pracy."},
+ {c:[["我哥哥和弟弟的个子一样","Wǒ gēge hé dìdi de gèzi yíyàng"],["但是哥哥有点儿胖","dànshì gēge yǒudiǎnr pàng"],["弟弟很瘦","dìdi hěn shòu"]],
+  pl:"Mój starszy i młodszy brat są tego samego wzrostu, ale starszy jest trochę gruby, a młodszy bardzo szczupły."},
+ {c:[["去机场以前","Qù jīchǎng yǐqián"],["她忘了护照在哪里","tā wàng le hùzhào zài nǎlǐ"],["非常着急","fēicháng zháojí"]],
+  pl:"Zanim pojechała na lotnisko, zapomniała gdzie jest paszport i bardzo się denerwowała."},
+ {c:[["我带着大行李箱去火车站","Wǒ dài zhe dà xínglixiāng qù huǒchēzhàn"],["因为行李太多","yīnwèi xíngli tài duō"],["换地铁不太方便","huàn dìtiě bú tài fāngbiàn"]],
+  pl:"Poszedłem na dworzec kolejowy z dużą walizką; ponieważ bagażu było za dużo, przesiadka w metrze była niezbyt wygodna."},
+ {c:[["你用手机看看地图吧","Nǐ yòng shǒujī kànkan dìtú ba"],["然后帮我看看","ránhòu bāng wǒ kànkan"],["这张照片漂亮不漂亮","zhè zhāng zhàopiàn piàoliang bu piàoliang"]],
+  pl:"Zerknij na mapę w telefonie, a potem pomóż mi ocenić, czy to zdjęcie jest ładne."},
+ {c:[["今天上午","Jīntiān shàngwǔ"],["经理和同事","jīnglǐ hé tóngshì"],["都在办公室里开会","dōu zài bàngōngshì li kāihuì"]],
+  pl:"Dziś przed południem kierownik i koledzy z pracy mieli spotkanie w biurze."},
+ {c:[["虽然这个工作不简单","Suīrán zhège gōngzuò bù jiǎndān"],["但是她非常努力","dànshì tā fēicháng nǔlì"],["做事也很认真","zuòshì yě hěn rènzhēn"]],
+  pl:"Chociaż ta praca nie jest prosta, ona bardzo się stara i podchodzi do zadań bardzo sumiennie."},
+ {c:[["我已经习惯早起床了","Wǒ yǐjīng xíguàn zǎo qǐchuáng le"],["每天早上都去外面跑步","měi tiān zǎoshang dōu qù wàimiàn pǎobù"]],
+  pl:"Już przyzwyczaiłem się do wczesnego wstawania, codziennie rano wychodzę pobiegać."},
+ {c:[["一年有四个季节","Yì nián yǒu sì ge jìjié"],["春天有漂亮的花","chūntiān yǒu piàoliang de huā"],["夏天很热","xiàtiān hěn rè"],["秋天不冷不热","qiūtiān bù lěng bú rè"],["冬天常常下雪","dōngtiān chángcháng xiàxuě"]],
+  pl:"Rok ma cztery pory roku: wiosną są piękne kwiaty, lato jest gorące, jesień ani zimna ani gorąca, a zimą często pada śnieg."},
+ {c:[["节日的时候","Jiérì de shíhou"],["我买了一个很暖和的帽子","wǒ mǎi le yí ge hěn nuǎnhuo de màozi"],["送给朋友做礼物","sòng gěi péngyou zuò lǐwù"]],
+  pl:"W czasie świąt kupiłem bardzo ciepłą czapkę i dałem ją przyjacielowi w prezencie."},
+ {c:[["我上个月搬家了","Wǒ shàng ge yuè bānjiā le"],["新房子的厨房很大","xīn fángzi de chúfáng hěn dà"],["房间也很干净","fángjiān yě hěn gānjìng"]],
+  pl:"W zeszłym miesiącu się przeprowadziłem; kuchnia w nowym mieszkaniu jest duża, a pokoje czyste."},
+ {c:[["这里虽然房子有点儿贵","Zhèlǐ suīrán fángzi yǒudiǎnr guì"],["但是很安静","dànshì hěn ānjìng"],["附近还有地铁站","fùjìn hái yǒu dìtiězhàn"]],
+  pl:"Chociaż mieszkania tutaj są trochę drogie, jest bardzo cicho i w pobliżu jest stacja metra."},
+ {c:[["周末我去超市","Zhōumò wǒ qù chāoshì"],["买了新鲜的水果和不太甜的饮料","mǎi le xīnxiān de shuǐguǒ hé bú tài tián de yǐnliào"],["晚上去饭店看菜单点菜","wǎnshang qù fàndiàn kàn càidān diǎncài"],["大家都非常满意","dàjiā dōu fēicháng mǎnyì"],["决定下次再来","juédìng xiàcì zài lái"]],
+  pl:"W weekend poszedłem do supermarketu kupić świeże owoce i niezbyt słodki napój; wieczorem w restauracji spojrzeliśmy w menu i zamówiliśmy jedzenie — wszyscy byli bardzo zadowoleni i postanowili przyjść następnym razem."}
+]},
+
 { id:"s1117", name:"11-17 · losowanie z całości", items:[
  {c:[["我家离公司很近","Wǒ jiā lí gōngsī hěn jìn"],["所以我每天都走路去上班","suǒyǐ wǒ měi tiān dōu zǒulù qù shàngbān"]],
   pl:"Mój dom jest bardzo blisko firmy, dlatego codziennie chodzę do pracy pieszo."},
@@ -585,41 +618,23 @@ function applyVoiceChoice(val){
   chosen = voices[+val] || pickBestBrowserVoice();
 }
 function loadVoices(){
-  const got=(synth&&synth.getVoices()||[]).slice();
-  voices=got;
-  const zh=voices.filter(isZh), rest=voices.filter(v=>!isZh(v));
+  voices=(synth&&synth.getVoices()||[]).slice();
+  chosen = pickBestBrowserVoice();
   const keep=voiceSel.value;
   voiceSel.innerHTML=""; voiceSel.disabled=false;
   notice.hidden = true;
-  const gn=document.createElement('optgroup'); gn.label='neuralne (studio · '+NEURAL.length+')';
-  NEURAL.forEach(n=>{ const o=document.createElement('option'); o.value=n.id; o.textContent=n.label; gn.appendChild(o); });
-  voiceSel.appendChild(gn);
-  const mk=(list,label)=>{
-    if(!list.length) return;
-    const g=document.createElement('optgroup'); g.label=label;
-    list.forEach(v=>{ const o=document.createElement('option');
-      o.value=String(voices.indexOf(v)); o.textContent=v.name+' · '+v.lang; g.appendChild(o); });
-    voiceSel.appendChild(g);
-  };
-  mk(zh,'przeglądarka — chińskie ('+zh.length+')');
-  mk(rest,'przeglądarka — pozostałe ('+rest.length+')');
+  NEURAL.forEach(n=>{ const o=document.createElement('option'); o.value=n.id; o.textContent=n.label; voiceSel.appendChild(o); });
   let val = null;
   try{
     const s = localStorage.getItem('tw:voice2');
-    if(s){
-      if(NEURAL.some(x=>x.id===s)) val = s;
-      else {
-        const idx = voices.findIndex(v=>(v.voiceURI||v.name)===s);
-        if(idx>=0) val = String(idx);
-      }
-    }
+    if(s && NEURAL.some(x=>x.id===s)) val = s;
   }catch(_){}
-  if(!val && keep && [...voiceSel.options].some(o=>o.value===keep)) val = keep;
+  if(!val && keep && NEURAL.some(x=>x.id===keep)) val = keep;
   if(!val) val = NEURAL[0].id;
   voiceSel.value = val;
   applyVoiceChoice(val);
   const d=document.getElementById('vCount');
-  if(d) d.textContent='2 głosy neuralne (Yunxi, Xiaoxiao) · '+voices.length+' głosów w przeglądarce ('+zh.length+' chińskich)';
+  if(d) d.textContent='';
 }
 loadVoices();
 if(synth){
