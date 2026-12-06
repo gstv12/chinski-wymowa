@@ -112,6 +112,65 @@ body.chunked .pin .sep{color:var(--rule)}
 .gap i{display:block;height:100%;width:0;background:var(--jade)}
 .row:not(.waiting) .gap{display:none}
 
+/* ---- nawigacja (3 podstrony) ---- */
+.tabs{display:flex;gap:.35rem;margin-block:0 1rem;border-bottom:1px solid var(--rule);padding-bottom:.65rem;flex-wrap:wrap}
+.tab{font-family:var(--font-pin);font-size:.86rem;font-weight:600;padding:.45rem .95rem;
+  border-radius:3px;border:1px solid transparent;background:transparent;color:var(--ink-soft)}
+.tab:hover{color:var(--ink);border-color:var(--rule);background:var(--cell)}
+.tab[aria-selected="true"]{background:var(--jade);color:#fff;border-color:var(--jade)}
+
+/* ---- słuchanki ---- */
+.speed-pills{display:flex;gap:.25rem;align-items:center}
+.speed-pills button{font-family:var(--font-pin);font-size:.74rem;padding:.24rem .48rem}
+.speed-pills button.on{background:var(--jade-ghost);border-color:var(--jade);color:var(--jade);font-weight:600}
+.l-meta{margin:1.1rem 0 .8rem;padding:.95rem 1.05rem;background:var(--cell);border:1px solid var(--rule);border-radius:3px}
+.l-meta h2{margin:0;font-size:1.15rem;font-weight:600}
+.l-meta p{margin:.3rem 0 0;font-size:.88rem;color:var(--ink-soft)}
+.l-prog{margin-top:.7rem;height:3px;background:var(--rule);border-radius:2px;overflow:hidden}
+.l-prog i{display:block;height:100%;width:0;background:var(--jade);transition:width .2s}
+.l-status{margin-top:.45rem;font-family:var(--font-pin);font-size:.76rem;color:var(--ink-soft);display:flex;justify-content:space-between;gap:.5rem}
+.dlg{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:column;gap:.45rem}
+.dlg-line{display:grid;grid-template-columns:3.8rem 1fr;gap:.75rem;padding:.75rem .95rem;background:var(--cell);
+  border:1px solid var(--rule);border-radius:3px;cursor:pointer;transition:border-color .15s,background .15s}
+.dlg-line:hover{border-color:var(--jade)}
+.dlg-line.active{border-color:var(--jade);background:var(--jade-ghost)}
+.dlg-sp{font-family:var(--font-pin);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--jade);padding-top:.32rem}
+.dlg-sp.f{color:var(--warn)}
+.dlg-zh{font-family:var(--font-han);font-size:clamp(1.15rem,3.8vw,1.35rem);line-height:1.7}
+.dlg-pin{font-family:var(--font-pin);font-size:.84rem;color:var(--jade);margin-top:.15rem}
+.dlg-pl{font-size:.88rem;color:var(--ink-soft);font-style:italic;margin-top:.15rem}
+.q-sec{margin-top:1.5rem}
+.q-sec h3{font-size:1rem;font-weight:600;margin:0 0 .7rem;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.q-score{font-family:var(--font-pin);font-size:.8rem;color:var(--jade);font-weight:600}
+.q-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.65rem}
+.q-card{background:var(--cell);border:1px solid var(--rule);border-radius:3px;padding:.9rem 1rem}
+.q-zh{font-family:var(--font-han);font-size:1.1rem;line-height:1.6}
+.q-pl{font-size:.84rem;color:var(--ink-soft);font-style:italic;margin-top:.1rem}
+.q-opts{display:flex;flex-direction:column;gap:.35rem;margin-top:.6rem}
+.q-opt{text-align:left;padding:.45rem .7rem;font-family:var(--font-han);font-size:.98rem;display:flex;gap:.55rem;align-items:baseline}
+.q-opt .q-k{font-family:var(--font-pin);font-size:.76rem;color:var(--ink-soft);font-weight:600}
+.q-opt.ok{border-color:var(--jade);background:var(--jade-lit)}
+.q-opt.bad{border-color:#b5473c;background:rgba(181,71,60,.12)}
+.q-exp{margin-top:.5rem;font-size:.85rem;color:var(--ink-soft);font-family:var(--font-pin)}
+
+/* ---- shadowing ---- */
+.sh-info{margin:.9rem 0 0;padding:.75rem .95rem;background:var(--jade-ghost);border-left:3px solid var(--jade);
+  border-radius:0 3px 3px 0;font-size:.88rem;color:var(--ink)}
+.sh-stage{margin-top:1rem;background:var(--cell);border:1px solid var(--rule);border-radius:3px;
+  padding:1.6rem 1.3rem;min-height:14.5rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.sh-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-pin);font-size:.78rem;color:var(--ink-soft)}
+.sh-badge{padding:.18rem .55rem;border-radius:3px;background:var(--paper);border:1px solid var(--rule);font-weight:600}
+.sh-badge.listen{border-color:var(--jade);color:var(--jade);background:var(--jade-ghost)}
+.sh-badge.speak{border-color:var(--warn);color:var(--warn);background:rgba(154,90,30,.1)}
+.sh-han{font-family:var(--font-han);font-size:clamp(1.55rem,5.2vw,2.05rem);line-height:1.75;text-align:center;letter-spacing:.03em}
+.sh-pin{font-family:var(--font-pin);font-size:.96rem;color:var(--jade);text-align:center;line-height:1.65}
+.sh-pl{font-size:.94rem;color:var(--ink-soft);font-style:italic;text-align:center}
+.sh-bar{height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+.sh-bar i{display:block;height:100%;width:0;background:var(--warn)}
+.sh-bar.listen i{background:var(--jade)}
+.sh-nav{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap}
+
 footer{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.84rem;color:var(--ink-soft)}
 footer kbd{font-family:var(--font-pin);font-size:.78em;border:1px solid var(--rule);
   border-radius:3px;padding:.05em .35em;background:var(--paper)}
@@ -119,6 +178,7 @@ footer p{margin:.5rem 0 0}
 
 @media (max-width:460px){
   .row{grid-template-columns:1.6rem 1fr;gap:.6rem;padding:.8rem .75rem}
+  .dlg-line{grid-template-columns:1fr;gap:.2rem}
   .toggles{margin-left:0;width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -127,67 +187,183 @@ footer p{margin:.5rem 0 0}
 <div class="wrap">
 
   <header class="masthead">
-    <h1>Trener wymowy <span class="hanmark">汉语</span></h1>
-    <p>Kliknij człon, żeby usłyszeć sam ten kawałek. Kliknij numer zdania, żeby usłyszeć całość. Tryb ćwiczenia przechodzi przez zestaw i zostawia ciszę na powtórzenie.</p>
+    <h1>Trener chińskiego <span class="hanmark">汉语</span></h1>
+    <p id="mastDesc">Kliknij człon, żeby usłyszeć sam ten kawałek. Kliknij numer zdania, żeby usłyszeć całość.</p>
   </header>
 
-  <div class="bar">
-    <span class="ctl">
-      <label for="setSel">zestaw</label>
-      <select id="setSel"></select>
-    </span>
+  <nav class="tabs" role="tablist" aria-label="Tryby nauki">
+    <button class="tab" role="tab" data-tab="zdania" aria-selected="true">Zdania</button>
+    <button class="tab" role="tab" data-tab="sluchanki" aria-selected="false">Słuchanki</button>
+    <button class="tab" role="tab" data-tab="shadowing" aria-selected="false">Shadowing</button>
+  </nav>
 
-    <button id="drill" class="primary">Ćwicz</button>
-    <button id="stop">Stop</button>
+  <!-- ==================== 1. ZDANIA ==================== -->
+  <section id="view-zdania">
+    <div class="bar">
+      <span class="ctl">
+        <label for="setSel">zestaw</label>
+        <select id="setSel"></select>
+      </span>
 
-    <span class="ctl">
-      <label for="rate">tempo</label>
-      <input type="range" id="rate" min="0.5" max="1.25" step="0.05" value="0.85">
-      <span class="val" id="rateVal">0.85×</span>
-    </span>
+      <button id="drill" class="primary">Ćwicz</button>
+      <button id="stop">Stop</button>
 
-    <span class="ctl">
-      <label for="gap">pauza</label>
-      <input type="range" id="gap" min="0" max="6" step="0.5" value="2.5">
-      <span class="val" id="gapVal">2.5 s</span>
-    </span>
+      <span class="ctl">
+        <label for="rate">tempo</label>
+        <input type="range" id="rate" min="0.5" max="1.25" step="0.05" value="0.85">
+        <span class="val" id="rateVal">0.85×</span>
+      </span>
 
-    <span class="ctl">
-      <label for="voice">głos</label>
-      <select id="voice"></select>
-    </span>
+      <span class="ctl">
+        <label for="gap">pauza</label>
+        <input type="range" id="gap" min="0" max="6" step="0.5" value="2.5">
+        <span class="val" id="gapVal">2.5 s</span>
+      </span>
 
-    <span class="toggles">
-      <button id="tChunk" aria-pressed="true">człony</button>
-      <button id="tPin" aria-pressed="true">pinyin</button>
-      <button id="tPl" aria-pressed="true">polski</button>
-    </span>
-  </div>
+      <span class="ctl">
+        <label for="voice">głos</label>
+        <select id="voice"></select>
+      </span>
 
-  <div class="notice" id="noVoice" hidden>
-    <strong>Nie znalazłem chińskiego głosu w tej przeglądarce.</strong>
-    macOS: <code>Ustawienia systemowe → Dostępność → Treść mówiona → Głos systemowy → Zarządzaj głosami</code>, pobierz chiński (Han, Tingting, Li-Mu).
-    Windows: <code>Ustawienia → Czas i język → Język → Dodaj język → 中文 (简体)</code> z pakietem mowy.
-    Po pobraniu <strong>zamknij i otwórz przeglądarkę</strong> — świeżo zainstalowane głosy pojawiają się dopiero po restarcie. Chrome bywa z tym oporny; Safari pokazuje systemowe głosy pewniej.
-  </div>
-
-  <p id="vCount" style="margin:.6rem 0 0;font-family:var(--font-pin);font-size:.74rem;color:var(--ink-soft);letter-spacing:.03em"></p>
-
-  <div class="custom" id="customBox" hidden>
-    <h2>Własny zestaw</h2>
-    <p>Jedno zdanie na linię. Człony rozdziel pionową kreską <code>|</code> albo zostaw przecinki — podzielę po interpunkcji. Zapisuje się w tej przeglądarce.</p>
-    <textarea id="customText" spellcheck="false" placeholder="我今天很累，所以我想休息。&#10;这条路很长 | 我们坐地铁吧"></textarea>
-    <div class="actions">
-      <button class="primary" id="customSave">Zapisz i wczytaj</button>
-      <button id="customClear">Wyczyść</button>
+      <span class="toggles">
+        <button id="tChunk" aria-pressed="true">człony</button>
+        <button id="tPin" aria-pressed="true">pinyin</button>
+        <button id="tPl" aria-pressed="true">polski</button>
+      </span>
     </div>
-  </div>
 
-  <ol class="sheet" id="sheet"></ol>
+    <div class="notice" id="noVoice" hidden></div>
+    <p id="vCount" style="margin:.6rem 0 0;font-family:var(--font-pin);font-size:.74rem;color:var(--ink-soft);letter-spacing:.03em"></p>
+
+    <div class="custom" id="customBox" hidden>
+      <h2>Własny zestaw</h2>
+      <p>Jedno zdanie na linię. Człony rozdziel pionową kreską <code>|</code> albo zostaw przecinki — podzielę po interpunkcji. Zapisuje się w tej przeglądarce.</p>
+      <textarea id="customText" spellcheck="false" placeholder="我今天很累，所以我想休息。&#10;这条路很长 | 我们坐地铁吧"></textarea>
+      <div class="actions">
+        <button class="primary" id="customSave">Zapisz i wczytaj</button>
+        <button id="customClear">Wyczyść</button>
+      </div>
+    </div>
+
+    <ol class="sheet" id="sheet"></ol>
+  </section>
+
+  <!-- ==================== 2. SŁUCHANKI ==================== -->
+  <section id="view-sluchanki" hidden>
+    <div class="bar">
+      <span class="ctl">
+        <label for="lSel">słuchanka</label>
+        <select id="lSel"></select>
+      </span>
+
+      <button id="lPlay" class="primary">Odtwórz dialog</button>
+      <button id="lStop">Stop</button>
+
+      <span class="ctl">
+        <label for="lRate">tempo</label>
+        <input type="range" id="lRate" min="0.5" max="1.15" step="0.05" value="0.80">
+        <span class="val" id="lRateVal">0.80×</span>
+      </span>
+
+      <span class="speed-pills" aria-label="Szybkie tempo">
+        <button type="button" data-lspeed="0.65">0.65×</button>
+        <button type="button" data-lspeed="0.80" class="on">0.80×</button>
+        <button type="button" data-lspeed="1.00">1.00×</button>
+      </span>
+
+      <span class="toggles">
+        <button id="lShowText" aria-pressed="false">pokaż tekst</button>
+        <button id="lShowPin" aria-pressed="false">pinyin</button>
+        <button id="lShowPl" aria-pressed="false">polski</button>
+      </span>
+    </div>
+
+    <div class="l-meta">
+      <h2 id="lTitle"></h2>
+      <p id="lDesc"></p>
+      <div class="l-prog"><i id="lProgBar"></i></div>
+      <div class="l-status">
+        <span id="lStatus">Gotowe — kliknij „Odtwórz dialog”.</span>
+        <span id="lCounter"></span>
+      </div>
+    </div>
+
+    <ol class="dlg" id="lTranscript" hidden></ol>
+
+    <div class="q-sec">
+      <h3>
+        <span>Pytania ze słuchu</span>
+        <span class="q-score" id="lScore"></span>
+      </h3>
+      <ol class="q-list" id="lQuestions"></ol>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SHADOWING ==================== -->
+  <section id="view-shadowing" hidden>
+    <div class="bar">
+      <span class="ctl">
+        <label for="shSet">zestaw</label>
+        <select id="shSet"></select>
+      </span>
+
+      <button id="shStart" class="primary">Start</button>
+      <button id="shStop">Stop</button>
+
+      <span class="ctl">
+        <label for="shMode">tryb</label>
+        <select id="shMode">
+          <option value="echo">Echo (słuchaj → powtórz)</option>
+          <option value="chorus">Równolegle (mów razem z głosem)</option>
+        </select>
+      </span>
+
+      <span class="ctl">
+        <label for="shRate">tempo</label>
+        <input type="range" id="shRate" min="0.55" max="1.15" step="0.05" value="0.85">
+        <span class="val" id="shRateVal">0.85×</span>
+      </span>
+
+      <span class="ctl">
+        <label for="shVoice">głos</label>
+        <select id="shVoice"></select>
+      </span>
+
+      <span class="toggles">
+        <button id="shHan" aria-pressed="true">znaki</button>
+        <button id="shPin" aria-pressed="true">pinyin</button>
+        <button id="shPl" aria-pressed="false">polski</button>
+      </span>
+    </div>
+
+    <p class="sh-info">
+      <strong>Co to jest shadowing?</strong> Powtarzasz zdania na głos tuż za lektorem (tryb <em>Echo</em> — lektor czyta, potem pasek odlicza czas na Twoje powtórzenie) albo równolegle z nim (tryb <em>Równolegle</em>). Naśladuj melodię i tony — 5 minut dziennie mocno automatyzuje mówienie i szyk zdań.
+    </p>
+
+    <div class="sh-stage">
+      <div class="sh-head">
+        <span id="shPos">1 / 15</span>
+        <span id="shBadge" class="sh-badge">Gotowy</span>
+      </div>
+      <div>
+        <div class="sh-han" id="shHanEl"></div>
+        <div class="sh-pin" id="shPinEl"></div>
+        <div class="sh-pl" id="shPlEl"></div>
+      </div>
+      <div>
+        <div class="sh-bar" id="shBar"><i></i></div>
+        <div class="sh-nav" style="margin-top:.85rem">
+          <button id="shPrev">← Poprzednie</button>
+          <button id="shReplay">Powtórz bieżące</button>
+          <button id="shNext">Następne →</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer>
     <p><kbd>spacja</kbd> powtórz bieżące · <kbd>↓</kbd> <kbd>↑</kbd> następne, poprzednie · <kbd>Esc</kbd> stop</p>
-    <p>Wbudowane głosy neuralne (Yunxi, Xiaoxiao) działają w każdej przeglądarce na Macu i iPhonie. Własny zestaw korzysta z głosów systemu.</p>
+    <p>Wbudowane głosy neuralne (Yunxi, Xiaoxiao) działają w każdej przeglądarce na Macu i iPhonie.</p>
   </footer>
 </div>
 
@@ -825,13 +1001,380 @@ document.getElementById('customClear').addEventListener('click',()=>{
   fillSetSelect(); setSel.value=SETS[0].id; box.hidden=true; render(SETS[0]);
 });
 
+/* ============ dane słuchanek ============ */
+/* AGENT: nową słuchankę dopisuj NA POCZĄTKU tablicy LISTENINGS.
+   sp: "xiaoxiao" (kobieta) lub "yunxi" (mężczyzna). */
+const LISTENINGS = [
+{ id:"l01", name:"01 · 12-06 · Nowe mieszkanie i weekend",
+  title:"Słuchanka 01 — 周末的安排 (Nowe mieszkanie i weekend)",
+  desc:"Dialog dwóch głosów (Xiaoxiao i Yunxi). Najpierw odsłuchaj bez tekstu — możesz zwolnić tempo do 0.65× lub 0.80× — a potem odpowiedz na 5 pytań poniżej.",
+  lines:[
+    {sp:"xiaoxiao", who:"Kobieta", zh:"喂，你上个月搬家了，新房子怎么样？",
+     pin:"Wèi, nǐ shàng ge yuè bānjiā le, xīn fángzi zěnmeyàng?",
+     pl:"Hej, w zeszłym miesiącu się przeprowadziłeś — jak nowe mieszkanie?"},
+    {sp:"yunxi", who:"Mężczyzna", zh:"非常好！房间很大，厨房也很干净，我很满意。",
+     pin:"Fēicháng hǎo! Fángjiān hěn dà, chúfáng yě hěn gānjìng, wǒ hěn mǎnyì.",
+     pl:"Bardzo dobrze! Pokoje są duże, kuchnia czysta, jestem bardzo zadowolony."},
+    {sp:"xiaoxiao", who:"Kobieta", zh:"离你公司远不远？每天上班方便吗？",
+     pin:"Lí nǐ gōngsī yuǎn bu yuǎn? Měi tiān shàngbān fāngbiàn ma?",
+     pl:"Daleko od twojej firmy? Wygodnie ci codziennie dojeżdżać do pracy?"},
+    {sp:"yunxi", who:"Mężczyzna", zh:"很方便！我家附近有一个地铁站，坐地铁去公司只要二十分钟，晚上这里也非常安静。",
+     pin:"Hěn fāngbiàn! Wǒ jiā fùjìn yǒu yí ge dìtiězhàn, zuò dìtiě qù gōngsī zhǐ yào èrshí fēnzhōng, wǎnshang zhèlǐ yě fēicháng ānjìng.",
+     pl:"Bardzo wygodnie! W pobliżu domu jest stacja metra, dojazd do firmy zajmuje tylko 20 minut, a wieczorem jest tu bardzo cicho."},
+    {sp:"xiaoxiao", who:"Kobieta", zh:"真不错！你这个周末准备做什么？",
+     pin:"Zhēn búcuò! Nǐ zhège zhōumò zhǔnbèi zuò shénme?",
+     pl:"Świetnie! Co zamierzasz robić w ten weekend?"},
+    {sp:"yunxi", who:"Mężczyzna", zh:"周末我决定先去超市买一些新鲜的水果和饮料，然后在家做菜。你想来我家吃晚餐吗？",
+     pin:"Zhōumò wǒ juédìng xiān qù chāoshì mǎi yìxiē xīnxiān de shuǐguǒ hé yǐnliào, ránhòu zài jiā zuòcài. Nǐ xiǎng lái wǒ jiā chī wǎncān ma?",
+     pl:"W weekend postanowiłem najpierw pójść do supermarketu po świeże owoce i napoje, a potem ugotować w domu. Chcesz wpaść na kolację?"},
+    {sp:"xiaoxiao", who:"Kobieta", zh:"太好了，我很想去！但是我昨天有点儿感冒，今天身体还不太舒服。",
+     pin:"Tài hǎo le, wǒ hěn xiǎng qù! Dànshì wǒ zuótiān yǒudiǎnr gǎnmào, jīntiān shēntǐ hái bú tài shūfu.",
+     pl:"Super, bardzo chcę! Ale wczoraj lekko się przeziębiłam i dziś jeszcze nie czuję się najlepiej."},
+    {sp:"yunxi", who:"Mężczyzna", zh:"那你应该在家多休息，别太累了。",
+     pin:"Nà nǐ yīnggāi zài jiā duō xiūxi, bié tài lèi le.",
+     pl:"To powinnaś więcej odpoczywać w domu, nie przemęczaj się."},
+    {sp:"xiaoxiao", who:"Kobieta", zh:"别担心，我已经吃药了，明天一定会好多了。我买一个很甜的西瓜带去你家，好吗？",
+     pin:"Bié dānxīn, wǒ yǐjīng chīyào le, míngtiān yídìng huì hǎo duō le. Wǒ mǎi yí ge hěn tián de xīguā dài qù nǐ jiā, hǎo ma?",
+     pl:"Nie martw się, wzięłam już leki, jutro na pewno będzie o wiele lepiej. Kupię bardzo słodkiego arbuza i przyniosę do ciebie, ok?"},
+    {sp:"yunxi", who:"Mężczyzna", zh:"太好了！那我们明天下午五点见。",
+     pin:"Tài hǎo le! Nà wǒmen míngtiān xiàwǔ wǔ diǎn jiàn.",
+     pl:"Świetnie! To widzimy się jutro o piątej po południu."}
+  ],
+  questions:[
+    {zh:"男的什么时候搬家了？", pl:"Kiedy mężczyzna się przeprowadził?",
+     opts:["昨天","上个月","下个月"], ans:1,
+     exp:"Kobieta mówi na początku: 你上个月搬家了 (w zeszłym miesiącu)."},
+    {zh:"男的每天怎么去上班？", pl:"Jak mężczyzna codziennie dojeżdża do pracy?",
+     opts:["坐地铁，要二十分钟","骑自行车，要半个小时","走路，要二十分钟"], ans:0,
+     exp:"坐地铁去公司只要二十分钟 — metrem, tylko 20 minut."},
+    {zh:"男的周末决定先去哪儿？", pl:"Dokąd mężczyzna postanowił najpierw pójść w weekend?",
+     opts:["饭店","超市","医院"], ans:1,
+     exp:"周末我决定先去超市买一些新鲜的水果和饮料 — najpierw do supermarketu."},
+    {zh:"女的今天为什么不太舒服？", pl:"Dlaczego kobieta dzisiaj nie czuje się dobrze?",
+     opts:["工作太忙了","昨天感冒了","晚上没睡觉"], ans:1,
+     exp:"我昨天有点儿感冒，今天身体还不太舒服 — wczoraj się przeziębiła."},
+    {zh:"女的明天准备带什么去男的家？", pl:"Co kobieta zamierza jutro przynieść?",
+     opts:["咖啡和面包","新鲜的苹果","一个很甜的西瓜"], ans:2,
+     exp:"我买一个很甜的西瓜带去你家 — bardzo słodkiego arbuza."}
+  ]
+}
+];
+
+/* ============ wspólne odtwarzanie neuralne z tempem ============ */
+function playNeuralAt(text, dir, speed){
+  return new Promise(res=>{
+    stopAudio();
+    const t0 = performance.now();
+    const url = 'audio/' + dir + '/' + audioId(text) + '.mp3';
+    let settled = false;
+    const finish = ok => {
+      if(settled) return; settled = true;
+      player.onended = player.onerror = null;
+      audioDone = null;
+      const ms = performance.now() - t0;
+      if(!ok) speakBrowser(text, speed < 0.7).then(()=>res(performance.now()-t0));
+      else res(ms);
+    };
+    audioDone = ()=>{ settled = true; player.onended = player.onerror = null; res(0); };
+    player.src = url;
+    player.defaultPlaybackRate = speed;
+    player.playbackRate = speed;
+    player.preservesPitch = true;
+    player.onended = ()=>finish(true);
+    player.onerror = ()=>finish(false);
+    const p = player.play();
+    if(p && typeof p.catch === 'function') p.catch(()=>finish(false));
+  });
+}
+
+function waitBar(ms, barEl){
+  return new Promise(res=>{
+    if(ms < 50){ res(); return; }
+    const inner = barEl.querySelector('i');
+    const t0 = performance.now();
+    cancelAnimationFrame(raf);
+    (function step(now){
+      if(!shRunning && !lRunning){ inner.style.width='0'; res(); return; }
+      const p = Math.min(1, (now - t0) / ms);
+      inner.style.width = (p * 100) + '%';
+      if(p < 1) raf = requestAnimationFrame(step);
+      else { inner.style.width = '0'; res(); }
+    })(t0);
+  });
+}
+
+/* ============ 2. SŁUCHANKI ============ */
+const lSel = document.getElementById('lSel');
+const lRate = document.getElementById('lRate'), lRateVal = document.getElementById('lRateVal');
+const lTitle = document.getElementById('lTitle'), lDesc = document.getElementById('lDesc');
+const lProgBar = document.getElementById('lProgBar'), lStatus = document.getElementById('lStatus'), lCounter = document.getElementById('lCounter');
+const lTranscript = document.getElementById('lTranscript'), lQuestions = document.getElementById('lQuestions'), lScore = document.getElementById('lScore');
+const lShowTextBtn = document.getElementById('lShowText'), lShowPinBtn = document.getElementById('lShowPin'), lShowPlBtn = document.getElementById('lShowPl');
+let activeL = LISTENINGS[0], lRunning = false, lTextOn = false, lPinOn = false, lPlOn = false, lAnswers = {};
+
+function syncLSpeedUI(){
+  const v = (+lRate.value).toFixed(2);
+  lRateVal.textContent = v + '×';
+  document.querySelectorAll('[data-lspeed]').forEach(b=>b.classList.toggle('on', (+b.dataset.lspeed).toFixed(2)===v));
+  if(lRunning && !player.paused) player.playbackRate = +lRate.value;
+}
+lRate.addEventListener('input', syncLSpeedUI);
+document.querySelectorAll('[data-lspeed]').forEach(b=>b.addEventListener('click',()=>{ lRate.value=b.dataset.lspeed; syncLSpeedUI(); }));
+
+function applyLToggles(){
+  lShowTextBtn.setAttribute('aria-pressed', String(lTextOn));
+  lShowPinBtn.setAttribute('aria-pressed', String(lPinOn));
+  lShowPlBtn.setAttribute('aria-pressed', String(lPlOn));
+  lTranscript.hidden = !lTextOn;
+  lTranscript.querySelectorAll('.dlg-pin').forEach(e=>e.hidden = !lPinOn);
+  lTranscript.querySelectorAll('.dlg-pl').forEach(e=>e.hidden = !lPlOn);
+  lQuestions.querySelectorAll('.q-pl').forEach(e=>e.hidden = !lPlOn);
+}
+lShowTextBtn.addEventListener('click',()=>{ lTextOn=!lTextOn; applyLToggles(); });
+lShowPinBtn.addEventListener('click',()=>{ lPinOn=!lPinOn; if(lPinOn) lTextOn=true; applyLToggles(); });
+lShowPlBtn.addEventListener('click',()=>{ lPlOn=!lPlOn; applyLToggles(); });
+
+function stopListening(){
+  lRunning = false;
+  stopAudio();
+  if(synth) synth.cancel();
+  lTranscript.querySelectorAll('.dlg-line').forEach(x=>x.classList.remove('active'));
+  lStatus.textContent = 'Zatrzymano.';
+}
+
+function updateLScore(){
+  const qs = activeL.questions;
+  const answered = Object.keys(lAnswers).length;
+  if(!answered){ lScore.textContent = ''; return; }
+  let ok = 0;
+  qs.forEach((q,i)=>{ if(lAnswers[i]===q.ans) ok++; });
+  lScore.textContent = 'Wynik: ' + ok + '/' + qs.length;
+}
+
+function renderListening(item){
+  stopListening();
+  activeL = item; lAnswers = {};
+  lTitle.textContent = item.title;
+  lDesc.textContent = item.desc;
+  lProgBar.style.width = '0';
+  lStatus.textContent = 'Gotowe — kliknij „Odtwórz dialog”.';
+  lCounter.textContent = '0 / ' + item.lines.length + ' kwestii';
+
+  lTranscript.innerHTML = '';
+  item.lines.forEach((ln, idx)=>{
+    const li = document.createElement('li'); li.className = 'dlg-line'; li.dataset.idx = idx;
+    const sp = document.createElement('div'); sp.className = 'dlg-sp' + (ln.sp==='xiaoxiao'?' f':''); sp.textContent = ln.who;
+    const bd = document.createElement('div');
+    const zh = document.createElement('div'); zh.className = 'dlg-zh'; zh.textContent = ln.zh;
+    const pin = document.createElement('div'); pin.className = 'dlg-pin'; pin.textContent = ln.pin;
+    const pl = document.createElement('div'); pl.className = 'dlg-pl'; pl.textContent = ln.pl;
+    bd.append(zh, pin, pl); li.append(sp, bd); lTranscript.appendChild(li);
+  });
+
+  lQuestions.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  item.questions.forEach((q, qi)=>{
+    const li = document.createElement('li'); li.className = 'q-card';
+    const qz = document.createElement('div'); qz.className = 'q-zh'; qz.textContent = (qi+1) + '. ' + q.zh;
+    const qp = document.createElement('div'); qp.className = 'q-pl'; qp.textContent = q.pl;
+    const opts = document.createElement('div'); opts.className = 'q-opts';
+    const exp = document.createElement('div'); exp.className = 'q-exp'; exp.hidden = true; exp.textContent = q.exp;
+    q.opts.forEach((txt, oi)=>{
+      const btn = document.createElement('button'); btn.type='button'; btn.className='q-opt';
+      btn.innerHTML = '<span class="q-k">'+letters[oi]+'</span><span>'+txt+'</span>';
+      btn.addEventListener('click',()=>{
+        lAnswers[qi] = oi;
+        opts.querySelectorAll('.q-opt').forEach((b, bi)=>{
+          b.classList.remove('ok','bad');
+          if(bi === q.ans) b.classList.add('ok');
+          else if(bi === oi && oi !== q.ans) b.classList.add('bad');
+        });
+        exp.hidden = false;
+        updateLScore();
+      });
+      opts.appendChild(btn);
+    });
+    li.append(qz, qp, opts, exp);
+    lQuestions.appendChild(li);
+  });
+  updateLScore();
+  applyLToggles();
+}
+
+async function playDialogue(startIdx=0, singleOnly=false){
+  stopEverything();
+  lRunning = true;
+  const lines = activeL.lines;
+  const els = [...lTranscript.querySelectorAll('.dlg-line')];
+  for(let i=startIdx; i<lines.length; i++){
+    if(!lRunning) break;
+    els.forEach((el,j)=>el.classList.toggle('active', j===i));
+    lCounter.textContent = (i+1) + ' / ' + lines.length + ' kwestii';
+    lStatus.textContent = 'Mówi: ' + lines[i].who + ' (' + (+lRate.value).toFixed(2) + '×)';
+    lProgBar.style.width = (((i+1)/lines.length)*100) + '%';
+    await playNeuralAt(lines[i].zh, lines[i].sp, +lRate.value);
+    if(!lRunning || singleOnly) break;
+    await new Promise(r=>setTimeout(r, 420));
+  }
+  if(lRunning){
+    lStatus.textContent = singleOnly ? 'Gotowe.' : 'Koniec dialogu — odpowiedz na pytania poniżej albo odsłuchaj ponownie.';
+  }
+  lRunning = false;
+  els.forEach(el=>el.classList.remove('active'));
+}
+
+lTranscript.addEventListener('click', e=>{
+  const li = e.target.closest('.dlg-line'); if(!li) return;
+  playDialogue(+li.dataset.idx, true);
+});
+document.getElementById('lPlay').addEventListener('click', ()=>playDialogue(0, false));
+document.getElementById('lStop').addEventListener('click', stopListening);
+
+LISTENINGS.forEach(item=>{
+  const o = document.createElement('option'); o.value = item.id; o.textContent = item.name; lSel.appendChild(o);
+});
+lSel.addEventListener('change', ()=>{
+  const f = LISTENINGS.find(x=>x.id===lSel.value);
+  if(f) renderListening(f);
+});
+renderListening(LISTENINGS[0]);
+
+/* ============ 3. SHADOWING ============ */
+const shSetSel = document.getElementById('shSet'), shModeSel = document.getElementById('shMode');
+const shRate = document.getElementById('shRate'), shRateVal = document.getElementById('shRateVal');
+const shVoiceSel = document.getElementById('shVoice');
+const shPos = document.getElementById('shPos'), shBadge = document.getElementById('shBadge');
+const shHanEl = document.getElementById('shHanEl'), shPinEl = document.getElementById('shPinEl'), shPlEl = document.getElementById('shPlEl');
+const shBar = document.getElementById('shBar');
+let shSet = SETS[0], shIdx = 0, shRunning = false, shShowHan = true, shShowPin = true, shShowPl = false;
+
+SETS.forEach(s=>{ const o=document.createElement('option'); o.value=s.id; o.textContent=s.name; shSetSel.appendChild(o); });
+NEURAL.forEach(n=>{ const o=document.createElement('option'); o.value=n.dir; o.textContent=n.label; shVoiceSel.appendChild(o); });
+
+shRate.addEventListener('input',()=>{
+  shRateVal.textContent = (+shRate.value).toFixed(2) + '×';
+  if(shRunning && !player.paused) player.playbackRate = +shRate.value;
+});
+
+function applyShToggles(){
+  document.getElementById('shHan').setAttribute('aria-pressed', String(shShowHan));
+  document.getElementById('shPin').setAttribute('aria-pressed', String(shShowPin));
+  document.getElementById('shPl').setAttribute('aria-pressed', String(shShowPl));
+  shHanEl.classList.toggle('hidden-line', !shShowHan);
+  shPinEl.classList.toggle('hidden-line', !shShowPin);
+  shPlEl.classList.toggle('hidden-line', !shShowPl);
+}
+document.getElementById('shHan').addEventListener('click',()=>{ shShowHan=!shShowHan; applyShToggles(); });
+document.getElementById('shPin').addEventListener('click',()=>{ shShowPin=!shShowPin; applyShToggles(); });
+document.getElementById('shPl').addEventListener('click',()=>{ shShowPl=!shShowPl; applyShToggles(); });
+
+function renderShCard(){
+  const it = shSet.items[shIdx]; if(!it) return;
+  shPos.textContent = (shIdx + 1) + ' / ' + shSet.items.length;
+  shHanEl.textContent = it.c.map(p=>p[0]).join('，');
+  shPinEl.textContent = it.c.map(p=>p[1]).join(', ');
+  shPlEl.textContent = it.pl;
+  applyShToggles();
+}
+function setShBadge(txt, cls){
+  shBadge.textContent = txt;
+  shBadge.className = 'sh-badge' + (cls ? ' ' + cls : '');
+  shBar.className = 'sh-bar' + (cls==='listen' ? ' listen' : '');
+}
+function stopShadowing(){
+  shRunning = false;
+  cancelAnimationFrame(raf);
+  stopAudio();
+  if(synth) synth.cancel();
+  shBar.querySelector('i').style.width = '0';
+  setShBadge('Gotowy', '');
+}
+
+async function runShadowing(fromIdx, singleOnly=false){
+  stopEverything();
+  shRunning = true;
+  const mode = shModeSel.value;
+  for(let i=fromIdx; i<shSet.items.length; i++){
+    if(!shRunning) break;
+    shIdx = i; renderShCard();
+    const text = shSet.items[i].c.map(p=>p[0]).join('，');
+    setShBadge(mode==='echo' ? 'Słuchaj…' : 'Mów razem z głosem…', 'listen');
+    const ms = await playNeuralAt(text, shVoiceSel.value, +shRate.value);
+    if(!shRunning) break;
+    if(mode === 'echo'){
+      setShBadge('Twoja kolej — powtórz na głos', 'speak');
+      await waitBar(Math.max(1800, ms * 1.25), shBar);
+    } else if(!singleOnly){
+      setShBadge('Krótki oddech…', '');
+      await waitBar(1000, shBar);
+    }
+    if(singleOnly) break;
+  }
+  if(shRunning) setShBadge(singleOnly ? 'Gotowy' : 'Zestaw ukończony', '');
+  shRunning = false;
+}
+
+shSetSel.addEventListener('change',()=>{
+  stopShadowing();
+  shSet = SETS.find(x=>x.id===shSetSel.value) || SETS[0];
+  shIdx = 0; renderShCard();
+});
+document.getElementById('shStart').addEventListener('click', ()=>runShadowing(shIdx, false));
+document.getElementById('shStop').addEventListener('click', stopShadowing);
+document.getElementById('shReplay').addEventListener('click', ()=>runShadowing(shIdx, true));
+document.getElementById('shPrev').addEventListener('click', ()=>{
+  stopShadowing(); shIdx = Math.max(0, shIdx - 1); renderShCard();
+});
+document.getElementById('shNext').addEventListener('click', ()=>{
+  stopShadowing(); shIdx = Math.min(shSet.items.length - 1, shIdx + 1); renderShCard();
+});
+renderShCard();
+
+/* ============ przełączanie 3 podstron ============ */
+const TAB_DESCS = {
+  zdania: 'Kliknij człon, żeby usłyszeć sam ten kawałek. Kliknij numer zdania, żeby usłyszeć całość.',
+  sluchanki: 'Odsłuchaj dialog dwóch głosów w wybranym tempie bez podglądania tekstu, a potem sprawdź zrozumienie w pytaniach.',
+  shadowing: 'Powtarzaj na głos za lektorem (Echo) albo równolegle z nim — buduje płynność, rytm i mówienie pod HSK.'
+};
+let activeTab = 'zdania';
+
+function stopEverything(){
+  stopAll();
+  stopListening();
+  stopShadowing();
+}
+
+function switchTab(tab, pushHash=true){
+  if(!TAB_DESCS[tab]) tab = 'zdania';
+  stopEverything();
+  activeTab = tab;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===tab)));
+  ['zdania','sluchanki','shadowing'].forEach(t=>{
+    document.getElementById('view-'+t).hidden = (t !== tab);
+  });
+  document.getElementById('mastDesc').textContent = TAB_DESCS[tab];
+  store('tw:tab', tab);
+  if(pushHash && location.hash !== '#'+tab) history.replaceState(null, '', '#'+tab);
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click', ()=>switchTab(b.dataset.tab)));
+window.addEventListener('hashchange', ()=>{
+  const h = location.hash.replace('#','');
+  if(TAB_DESCS[h]) switchTab(h, false);
+});
+
 /* ============ klawiatura ============ */
 document.addEventListener('keydown',async e=>{
   if(e.target.matches('input,select,button,textarea,.ck,.num')) return;
-  if(e.key===' '){ e.preventDefault(); stopAll(); running=true; await playWhole(cur,false); running=false; }
-  else if(e.key==='ArrowDown'){ e.preventDefault(); stopAll(); running=true; await playWhole(Math.min(rows.length-1,cur+1),false); running=false; }
-  else if(e.key==='ArrowUp'){ e.preventDefault(); stopAll(); running=true; await playWhole(Math.max(0,cur-1),false); running=false; }
-  else if(e.key==='Escape'){ stopAll(); }
+  if(e.key==='Escape'){ stopEverything(); return; }
+  if(activeTab === 'zdania'){
+    if(e.key===' '){ e.preventDefault(); stopAll(); running=true; await playWhole(cur,false); running=false; }
+    else if(e.key==='ArrowDown'){ e.preventDefault(); stopAll(); running=true; await playWhole(Math.min(rows.length-1,cur+1),false); running=false; }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); stopAll(); running=true; await playWhole(Math.max(0,cur-1),false); running=false; }
+  } else if(activeTab === 'shadowing'){
+    if(e.key===' '){ e.preventDefault(); runShadowing(shIdx, true); }
+    else if(e.key==='ArrowDown' || e.key==='ArrowRight'){ e.preventDefault(); stopShadowing(); shIdx=Math.min(shSet.items.length-1,shIdx+1); renderShCard(); }
+    else if(e.key==='ArrowUp' || e.key==='ArrowLeft'){ e.preventDefault(); stopShadowing(); shIdx=Math.max(0,shIdx-1); renderShCard(); }
+  }
 });
 
 /* ============ start ============ */
@@ -840,6 +1383,11 @@ let startId=SETS[0].id;
 try{ const s=localStorage.getItem('tw:set'); if(s&&allSets().some(x=>x.id===s)) startId=s; }catch(_){}
 setSel.value=startId;
 render(allSets().find(x=>x.id===startId)||SETS[0]);
+
+const initHash = location.hash.replace('#','');
+let initTab = TAB_DESCS[initHash] ? initHash : 'zdania';
+try{ if(!TAB_DESCS[initHash]){ const st=localStorage.getItem('tw:tab'); if(TAB_DESCS[st]) initTab=st; } }catch(_){}
+switchTab(initTab, false);
 </script>
 
 </body></html>
