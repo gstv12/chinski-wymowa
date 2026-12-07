@@ -904,6 +904,79 @@ document.getElementById('customClear').addEventListener('click',()=>{
    Każdy set ma 3–4 krótkie dialogi (2 wypowiedzi na osobę = 4 kwestie) + 2–3 pytania otwarte.
    sp: "xiaoxiao" (Kobieta) lub "yunxi" (Mężczyzna). */
 const LISTENINGS = [
+{ id:"set02", name:"Set 02 · 12-07 · Krótkie dialogi (HSK 2)",
+  intro:"4 krótkie dialogi w stylu podręcznika HSK 2 (krótkie kwestie, 2 wypowiedzi na osobę) i proste pytania o konkretne fakty. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
+  dialogs:[
+    { id:"d1", title:"Dialog 1 — 游泳 (Pływanie)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你喜欢游泳吗？",
+         pin:"Nǐ xǐhuan yóuyǒng ma?", pl:"Lubisz pływać?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"非常喜欢，我每个星期都去。",
+         pin:"Fēicháng xǐhuan, wǒ měi ge xīngqī dōu qù.", pl:"Bardzo lubię, chodzę co tydzień."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你去哪儿游泳？",
+         pin:"Nǐ qù nǎr yóuyǒng?", pl:"Gdzie chodzisz pływać?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"我常去学校游泳，每次游一个小时。",
+         pin:"Wǒ cháng qù xuéxiào yóuyǒng, měi cì yóu yí ge xiǎoshí.", pl:"Często chodzę pływać do szkoły, za każdym razem pływam godzinę."}
+      ],
+      questions:[
+        {num:"1.1", zh:"他喜欢做什么运动？", pl:"Jaki sport on lubi uprawiać?"},
+        {num:"1.2", zh:"他多长时间去一次？", pl:"Jak często tam chodzi?"},
+        {num:"1.3", zh:"他每次游多长时间？", pl:"Jak długo pływa za każdym razem?"}
+      ]
+    },
+    { id:"d2", title:"Dialog 2 — 图书馆 (Biblioteka)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"你昨天下午去图书馆了吗？",
+         pin:"Nǐ zuótiān xiàwǔ qù túshūguǎn le ma?", pl:"Poszłaś wczoraj po południu do biblioteki?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"去了，我在那儿复习汉语。",
+         pin:"Qù le, wǒ zài nàr fùxí Hànyǔ.", pl:"Tak, powtarzałam tam chiński."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"你借书了吗？",
+         pin:"Nǐ jiè shū le ma?", pl:"Pożyczyłaś książki?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"借了两本中国故事书。",
+         pin:"Jiè le liǎng běn Zhōngguó gùshishū.", pl:"Pożyczyłam dwie chińskie książki z opowieściami."}
+      ],
+      questions:[
+        {num:"2.1", zh:"她昨天下午去哪儿了？", pl:"Dokąd ona poszła wczoraj po południu?"},
+        {num:"2.2", zh:"她在那儿做什么？", pl:"Co tam robiła?"},
+        {num:"2.3", zh:"她借了几本书？什么书？", pl:"Ile książek pożyczyła i jakich?"}
+      ]
+    },
+    { id:"d3", title:"Dialog 3 — 去北京 (Podróż do Pekinu)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你去过北京吗？",
+         pin:"Nǐ qù guo Běijīng ma?", pl:"Byłeś kiedyś w Pekinie?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"去过两次，我非常喜欢那儿。",
+         pin:"Qù guo liǎng cì, wǒ fēicháng xǐhuan nàr.", pl:"Byłem dwa razy, bardzo mi się tam podoba."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你是怎么去的？",
+         pin:"Nǐ shì zěnme qù de?", pl:"Jak tam pojechałeś?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"第一次坐飞机，第二次坐高铁。",
+         pin:"Dì-yī cì zuò fēijī, dì-èr cì zuò gāotiě.", pl:"Za pierwszym razem samolotem, za drugim szybką koleją."}
+      ],
+      questions:[
+        {num:"3.1", zh:"他去过几次北京？", pl:"Ile razy był w Pekinie?"},
+        {num:"3.2", zh:"他第二次怎么去的？", pl:"Czym pojechał za drugim razem?"}
+      ]
+    },
+    { id:"d4", title:"Dialog 4 — 起床 (Poranek)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"你每天早上几点起床？",
+         pin:"Nǐ měi tiān zǎoshang jǐ diǎn qǐchuáng?", pl:"O której codziennie rano wstajesz?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我六点半起床，七点吃面包、喝牛奶。",
+         pin:"Wǒ liù diǎn bàn qǐchuáng, qī diǎn chī miànbāo, hē niúnǎi.", pl:"Wstaję o 6:30, o 7:00 jem chleb i piję mleko."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"你周末也这么早吗？",
+         pin:"Nǐ zhōumò yě zhème zǎo ma?", pl:"W weekendy też tak wcześnie?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"不，周末我九点才起床。",
+         pin:"Bù, zhōumò wǒ jiǔ diǎn cái qǐchuáng.", pl:"Nie, w weekendy wstaję dopiero o dziewiątej."}
+      ],
+      questions:[
+        {num:"4.1", zh:"她每天几点起床？", pl:"O której codziennie wstaje?"},
+        {num:"4.2", zh:"她早上吃什么、喝什么？", pl:"Co rano je i pije?"},
+        {num:"4.3", zh:"她周末几点起床？", pl:"O której wstaje w weekendy?"}
+      ]
+    }
+  ]
+},
+
 { id:"set01", name:"Set 01 · 12-06 · Codzienność i weekend",
   intro:"4 krótkie dialogi (po 2 wypowiedzi z każdej strony). Odsłuchaj w wybranym tempie bez tekstu, a odpowiedzi na pytania otwarte (np. 1.1 …, 1.2 …) wpisz w czacie do sprawdzenia.",
   dialogs:[
