@@ -904,6 +904,76 @@ document.getElementById('customClear').addEventListener('click',()=>{
    Każdy set ma 3–4 krótkie dialogi (2 wypowiedzi na osobę = 4 kwestie) + 2–3 pytania otwarte.
    sp: "xiaoxiao" (Kobieta) lub "yunxi" (Mężczyzna). */
 const LISTENINGS = [
+{ id:"set03", name:"Set 03 · 12-08 · Zakupy, pogoda i urodziny (HSK 2)",
+  intro:"4 krótkie dialogi w stylu podręcznika HSK 2 (2 wypowiedzi na osobę) + proste pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
+  dialogs:[
+    { id:"d1", title:"Dialog 1 — 买衣服 (Zakupy)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你昨天去商店买什么了？",
+         pin:"Nǐ zuótiān qù shāngdiàn mǎi shénme le?", pl:"Co kupiłeś wczoraj w sklepie?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"我买了一件蓝色的衣服。",
+         pin:"Wǒ mǎi le yí jiàn lánsè de yīfu.", pl:"Kupiłem niebieskie ubranie."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"多少钱？贵不贵？",
+         pin:"Duōshao qián? Guì bu guì?", pl:"Ile kosztowało? Drogie?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"不贵，只要九十块。",
+         pin:"Bú guì, zhǐ yào jiǔshí kuài.", pl:"Niedrogie, tylko 90 juanów."}
+      ],
+      questions:[
+        {num:"1.1", zh:"他昨天买了什么颜色的衣服？", pl:"Jakiego koloru ubranie kupił wczoraj?"},
+        {num:"1.2", zh:"这件衣服多少钱？", pl:"Ile kosztowało to ubranie?"}
+      ]
+    },
+    { id:"d2", title:"Dialog 2 — 发烧 (Gorączka)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"你今天怎么没去上班？",
+         pin:"Nǐ jīntiān zěnme méi qù shàngbān?", pl:"Czemu nie poszłaś dzisiaj do pracy?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我昨天晚上发烧了，今天头疼。",
+         pin:"Wǒ zuótiān wǎnshang fāshāo le, jīntiān tóuténg.", pl:"Wczoraj wieczorem miałam gorączkę, dzisiaj boli mnie głowa."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"你去看医生了吗？",
+         pin:"Nǐ qù kàn yīshēng le ma?", pl:"Poszłaś do lekarza?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"去了，医生让我吃药、多喝水。",
+         pin:"Qù le, yīshēng ràng wǒ chīyào, duō hē shuǐ.", pl:"Poszłam, lekarz kazał mi brać leki i pić dużo wody."}
+      ],
+      questions:[
+        {num:"2.1", zh:"她今天为什么没去上班？", pl:"Dlaczego nie poszła dzisiaj do pracy?"},
+        {num:"2.2", zh:"医生让她做什么？", pl:"Co kazał jej robić lekarz?"}
+      ]
+    },
+    { id:"d3", title:"Dialog 3 — 季节 (Pory roku)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你最喜欢哪个季节？",
+         pin:"Nǐ zuì xǐhuan nǎge jìjié?", pl:"Którą porę roku lubisz najbardziej?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"我喜欢秋天，不冷也不热。",
+         pin:"Wǒ xǐhuan qiūtiān, bù lěng yě bú rè.", pl:"Lubię jesień, nie jest ani zimno, ani gorąco."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你不喜欢冬天吗？",
+         pin:"Nǐ bù xǐhuan dōngtiān ma?", pl:"Nie lubisz zimy?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"不喜欢，冬天常常下雪，太冷了。",
+         pin:"Bù xǐhuan, dōngtiān chángcháng xiàxuě, tài lěng le.", pl:"Nie lubię, zimą często pada śnieg, jest za zimno."}
+      ],
+      questions:[
+        {num:"3.1", zh:"他喜欢哪个季节？为什么？", pl:"Którą porę roku lubi i dlaczego?"},
+        {num:"3.2", zh:"他为什么不喜欢冬天？", pl:"Dlaczego nie lubi zimy?"}
+      ]
+    },
+    { id:"d4", title:"Dialog 4 — 生日礼物 (Prezent urodzinowy)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"明天是谁的生日？",
+         pin:"Míngtiān shì shéi de shēngrì?", pl:"Czyje urodziny są jutro?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"是我妹妹的生日，她今年二十岁了。",
+         pin:"Shì wǒ mèimei de shēngrì, tā jīnnián èrshí suì le.", pl:"Mojej młodszej siostry, kończy w tym roku 20 lat."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"你准备送她什么礼物？",
+         pin:"Nǐ zhǔnbèi sòng tā shénme lǐwù?", pl:"Jaki prezent zamierzasz jej podarować?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我买了一块漂亮的手表。",
+         pin:"Wǒ mǎi le yí kuài piàoliang de shǒubiǎo.", pl:"Kupiłam ładny zegarek."}
+      ],
+      questions:[
+        {num:"4.1", zh:"明天是谁的生日？她今年几岁？", pl:"Czyje są jutro urodziny i ile kończy lat?"},
+        {num:"4.2", zh:"她准备送什么礼物？", pl:"Jaki prezent zamierza podarować?"}
+      ]
+    }
+  ]
+},
+
 { id:"set02", name:"Set 02 · 12-07 · Krótkie dialogi (HSK 2)",
   intro:"4 krótkie dialogi w stylu podręcznika HSK 2 (krótkie kwestie, 2 wypowiedzi na osobę) i proste pytania o konkretne fakty. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
   dialogs:[
