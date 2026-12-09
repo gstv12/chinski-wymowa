@@ -904,6 +904,95 @@ document.getElementById('customClear').addEventListener('click',()=>{
    Każdy set ma 3–4 krótkie dialogi (2 wypowiedzi na osobę = 4 kwestie) + 2–3 pytania otwarte.
    sp: "xiaoxiao" (Kobieta) lub "yunxi" (Mężczyzna). */
 const LISTENINGS = [
+{ id:"set04", name:"Set 04 · 12-09 · Nowe sytuacje (HSK 2→3)",
+  intro:"4 nieco trudniejsze dialogi w nowych sytuacjach (2 wypowiedzi na osobę) + proste, konkretne pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
+  dialogs:[
+    { id:"d1", title:"Dialog 1 — 借自行车 (Pożyczony rower)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你今天怎么骑自行车上班？以前你不是坐地铁吗？",
+         pin:"Nǐ jīntiān zěnme qí zìxíngchē shàngbān? Yǐqián nǐ bú shì zuò dìtiě ma?",
+         pl:"Czemu dziś jedziesz rowerem do pracy? Wcześniej nie jeździłeś metrem?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"今天早上地铁站人太多了，我担心迟到，就借了弟弟的自行车。",
+         pin:"Jīntiān zǎoshang dìtiězhàn rén tài duō le, wǒ dānxīn chídào, jiù jiè le dìdi de zìxíngchē.",
+         pl:"Dziś rano na stacji metra było za dużo ludzi; bałem się, że się spóźnię, więc pożyczyłem rower młodszego brata."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"骑车到公司要多长时间？累不累？",
+         pin:"Qíchē dào gōngsī yào duō cháng shíjiān? Lèi bu lèi?",
+         pl:"Ile czasu zajmuje dojazd rowerem do firmy? Męczące?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"要半个小时，有点儿累，但是比坐地铁快多了。",
+         pin:"Yào bàn ge xiǎoshí, yǒudiǎnr lèi, dànshì bǐ zuò dìtiě kuài duō le.",
+         pl:"Pół godziny, trochę męczące, ale o wiele szybciej niż metrem."}
+      ],
+      questions:[
+        {num:"1.1", zh:"他今天怎么去上班的？自行车是谁的？", pl:"Czym pojechał dziś do pracy i czyj to rower?"},
+        {num:"1.2", zh:"他为什么不坐地铁？", pl:"Dlaczego nie pojechał metrem?"},
+        {num:"1.3", zh:"骑自行车到公司要多长时间？", pl:"Ile zajmuje dojazd rowerem do firmy?"}
+      ]
+    },
+    { id:"d2", title:"Dialog 2 — 忘带伞 (Parasol w restauracji)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"外面突然开始下雨了，你带伞了吗？",
+         pin:"Wàimiàn tūrán kāishǐ xiàyǔ le, nǐ dài sǎn le ma?",
+         pl:"Na zewnątrz nagle zaczęło padać, wzięłaś parasol?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我昨天晚上在饭店吃饭，忘了带回来，现在伞还在饭店里。",
+         pin:"Wǒ zuótiān wǎnshang zài fàndiàn chīfàn, wàng le dài huílai, xiànzài sǎn hái zài fàndiàn li.",
+         pl:"Wczoraj wieczorem jadłam w restauracji i zapomniałam go zabrać — parasol wciąż tam jest."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"没关系，那个饭店离这儿很近，我们先坐出租车去那儿吧。",
+         pin:"Méiguānxi, nàge fàndiàn lí zhèr hěn jìn, wǒmen xiān zuò chūzūchē qù nàr ba.",
+         pl:"Nie szkodzi, ta restauracja jest bardzo blisko, pojedźmy tam najpierw taksówką."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"太谢谢你了，那我请你喝杯咖啡吧。",
+         pin:"Tài xièxie nǐ le, nà wǒ qǐng nǐ hē bēi kāfēi ba.",
+         pl:"Bardzo ci dziękuję, w takim razie stawiam ci kawę."}
+      ],
+      questions:[
+        {num:"2.1", zh:"她的伞现在在哪里？", pl:"Gdzie teraz jest jej parasol?"},
+        {num:"2.2", zh:"他们准备怎么去那儿？", pl:"Czym zamierzają tam pojechać?"}
+      ]
+    },
+    { id:"d3", title:"Dialog 3 — 选菜单 (W restauracji)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你看看菜单，想吃什么菜？",
+         pin:"Nǐ kànkan càidān, xiǎng chī shénme cài?",
+         pl:"Spójrz w menu, na jakie dania masz ochotę?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"我想吃羊肉和鱼，还要一碗米饭。你呢？",
+         pin:"Wǒ xiǎng chī yángròu hé yú, hái yào yì wǎn mǐfàn. Nǐ ne?",
+         pl:"Chcę baraninę i rybę, i jeszcze miskę ryżu. A ty?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我最近想瘦一点儿，所以只吃水果，不吃肉。",
+         pin:"Wǒ zuìjìn xiǎng shòu yìdiǎnr, suǒyǐ zhǐ chī shuǐguǒ, bù chī ròu.",
+         pl:"Ostatnio chcę trochę schudnąć, więc jem tylko owoce, bez mięsa."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"那你喝什么？这里的苹果果汁不太甜，非常新鲜。",
+         pin:"Nà nǐ hē shénme? Zhèlǐ de píngguǒ guǒzhī bú tài tián, fēicháng xīnxiān.",
+         pl:"To co pijesz? Tutejszy sok jabłkowy nie jest za słodki i jest bardzo świeży."}
+      ],
+      questions:[
+        {num:"3.1", zh:"他想吃什么菜？", pl:"Jakie dania on chce zjeść?"},
+        {num:"3.2", zh:"她为什么不吃肉？", pl:"Dlaczego ona nie je mięsa?"},
+        {num:"3.3", zh:"他觉得这里的苹果果汁怎么样？", pl:"Co on sądzi o tutejszym soku jabłkowym?"}
+      ]
+    },
+    { id:"d4", title:"Dialog 4 — 德国照片 (Zdjęcia z Niemiec)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"这张照片的风景真漂亮，是在哪儿照的？",
+         pin:"Zhè zhāng zhàopiàn de fēngjǐng zhēn piàoliang, shì zài nǎr zhào de?",
+         pl:"Widoki na tym zdjęciu są przepiękne, gdzie je zrobiłaś?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"是我去年秋天去德国旅游的时候照的，那里的空气非常干净。",
+         pin:"Shì wǒ qùnián qiūtiān qù Déguó lǚyóu de shíhou zhào de, nàlǐ de kōngqì fēicháng gānjìng.",
+         pl:"Zrobiłam je zeszłej jesieni podczas wyjazdu do Niemiec, powietrze tam jest bardzo czyste."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"你对德国的历史和文化感兴趣吗？",
+         pin:"Nǐ duì Déguó de lìshǐ hé wénhuà gǎn xìngqù ma?",
+         pl:"Interesujesz się niemiecką historią i kulturą?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"非常感兴趣，明年放假的时候我决定再去一次。",
+         pin:"Fēicháng gǎn xìngqù, míngnián fàngjià de shíhou wǒ juédìng zài qù yí cì.",
+         pl:"Bardzo, w przyszłym roku na urlopie postanowiłam pojechać jeszcze raz."}
+      ],
+      questions:[
+        {num:"4.1", zh:"这张照片是什么时候、在哪儿照的？", pl:"Kiedy i gdzie zrobiono to zdjęcie?"},
+        {num:"4.2", zh:"她对德国的什么感兴趣？", pl:"Czym w Niemczech ona się interesuje?"},
+        {num:"4.3", zh:"她明年放假准备做什么？", pl:"Co ona zamierza zrobić na urlopie w przyszłym roku?"}
+      ]
+    }
+  ]
+},
+
 { id:"set03", name:"Set 03 · 12-08 · Zakupy, pogoda i urodziny (HSK 2)",
   intro:"4 krótkie dialogi w stylu podręcznika HSK 2 (2 wypowiedzi na osobę) + proste pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
   dialogs:[
