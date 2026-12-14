@@ -904,6 +904,92 @@ document.getElementById('customClear').addEventListener('click',()=>{
    Każdy set ma 3–4 krótkie dialogi (2 wypowiedzi na osobę = 4 kwestie) + 2–3 pytania otwarte.
    sp: "xiaoxiao" (Kobieta) lub "yunxi" (Mężczyzna). */
 const LISTENINGS = [
+{ id:"set05", name:"Set 05 · 12-14 · Codzienne rozmowy (HSK 2→3)",
+  intro:"4 krótkie dialogi w nowych sytuacjach (hotel, dworzec, pytanie o drogę, rodzeństwo) + proste pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
+  dialogs:[
+    { id:"d1", title:"Dialog 1 — 换房间 (Zmiana pokoju w hotelu)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"服务员，我房间的电视不能看，可以换一个房间吗？",
+         pin:"Fúwùyuán, wǒ fángjiān de diànshì bù néng kàn, kěyǐ huàn yí ge fángjiān ma?",
+         pl:"Obsługa, telewizor w moim pokoju nie działa — czy mogę zmienić pokój?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"对不起，小姐，我帮你换一个安静的大房间吧。",
+         pin:"Duìbuqǐ, xiǎojiě, wǒ bāng nǐ huàn yí ge ānjìng de dà fángjiān ba.",
+         pl:"Przepraszam, pani — zamienię pani na duży, cichy pokój."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"新房间贵不贵？",
+         pin:"Xīn fángjiān guì bu guì?",
+         pl:"Czy nowy pokój jest drogi?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"不贵，和以前一样，不用多花钱。",
+         pin:"Bú guì, hé yǐqián yíyàng, bú yòng duō huā qián.",
+         pl:"Nie, taka sama cena jak poprzednio, nie trzeba dopłacać."}
+      ],
+      questions:[
+        {num:"1.1", zh:"她为什么想换房间？", pl:"Dlaczego ona chce zmienić pokój?"},
+        {num:"1.2", zh:"新房间比以前的贵吗？", pl:"Czy nowy pokój jest droższy od poprzedniego?"}
+      ]
+    },
+    { id:"d2", title:"Dialog 2 — 找地图 (Przed wyjazdem na dworzec)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"你看见我的手机和地图了吗？我找不到。",
+         pin:"Nǐ kànjiàn wǒ de shǒujī hé dìtú le ma? Wǒ zhǎo bu dào.",
+         pl:"Widziałaś mój telefon i mapę? Nie mogę ich znaleźć."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"手机在桌子上，地图可能在你的行李箱里。",
+         pin:"Shǒujī zài zhuōzi shàng, dìtú kěnéng zài nǐ de xínglixiāng li.",
+         pl:"Telefon jest na stole, a mapa może być w twojej walizce."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"找到了！谢谢你，已经八点半了，我要快一点儿去火车站了。",
+         pin:"Zhǎodào le! Xièxie nǐ, yǐjīng bā diǎn bàn le, wǒ yào kuài yìdiǎnr qù huǒchēzhàn le.",
+         pl:"Znalazłem! Dziękuję, już 8:30, muszę się pospieszyć na dworzec kolejowy."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"别着急，坐地铁只要十五分钟。",
+         pin:"Bié zháojí, zuò dìtiě zhǐ yào shíwǔ fēnzhōng.",
+         pl:"Nie denerwuj się, metrem to tylko 15 minut."}
+      ],
+      questions:[
+        {num:"2.1", zh:"他的手机在哪里？地图在哪里？", pl:"Gdzie jest jego telefon, a gdzie mapa?"},
+        {num:"2.2", zh:"他要去哪儿？坐地铁要多长时间？", pl:"Dokąd on jedzie i ile to zajmuje metrem?"}
+      ]
+    },
+    { id:"d3", title:"Dialog 3 — 问路 (Pytanie o drogę)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"请问，去那个中国学校怎么走？",
+         pin:"Qǐngwèn, qù nàge Zhōngguó xuéxiào zěnme zǒu?",
+         pl:"Przepraszam, jak dojść do tamtej chińskiej szkoły?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"你往前走五分钟，然后往右走，就在商店旁边。",
+         pin:"Nǐ wǎng qián zǒu wǔ fēnzhōng, ránhòu wǎng yòu zǒu, jiù zài shāngdiàn pángbiān.",
+         pl:"Idź prosto pięć minut, potem skręć w prawo — jest tuż obok sklepu."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"走路要很长时间吗？",
+         pin:"Zǒulù yào hěn cháng shíjiān ma?",
+         pl:"Czy pieszo to zajmuje dużo czasu?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"不远，走路只要十分钟，不用坐公共汽车。",
+         pin:"Bù yuǎn, zǒulù zhǐ yào shí fēnzhōng, bú yòng zuò gōnggòng qìchē.",
+         pl:"Niedaleko, pieszo tylko dziesięć minut, nie trzeba jechać autobusem."}
+      ],
+      questions:[
+        {num:"3.1", zh:"她想去哪儿？那个地方在什么旁边？", pl:"Dokąd ona chce iść i obok czego jest to miejsce?"},
+        {num:"3.2", zh:"走路去那儿要多长时间？", pl:"Ile czasu zajmuje dojście tam pieszo?"}
+      ]
+    },
+    { id:"d4", title:"Dialog 4 — 哥哥和妹妹 (Zainteresowania rodzeństwa)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"你哥哥和妹妹都喜欢运动吗？",
+         pin:"Nǐ gēge hé mèimei dōu xǐhuan yùndòng ma?",
+         pl:"Czy twój starszy brat i młodsza siostra lubią sport?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我哥哥非常喜欢踢足球和打篮球，但是我妹妹不喜欢运动。",
+         pin:"Wǒ gēge fēicháng xǐhuan tī zúqiú hé dǎ lánqiú, dànshì wǒ mèimei bù xǐhuan yùndòng.",
+         pl:"Mój starszy brat bardzo lubi grać w piłkę nożną i koszykówkę, ale młodsza siostra nie lubi sportu."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"那你妹妹喜欢做什么？",
+         pin:"Nà nǐ mèimei xǐhuan zuò shénme?",
+         pl:"To co lubi robić twoja młodsza siostra?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"她爱唱歌和跳舞，唱歌唱得非常好听。",
+         pin:"Tā ài chànggē hé tiàowǔ, chànggē chàng de fēicháng hǎotīng.",
+         pl:"Uwielbia śpiewać i tańczyć, śpiewa przepięknie."}
+      ],
+      questions:[
+        {num:"4.1", zh:"她哥哥喜欢做什么运动？", pl:"Jakie sporty lubi jej starszy brat?"},
+        {num:"4.2", zh:"她妹妹喜欢做什么？", pl:"Co lubi robić jej młodsza siostra?"}
+      ]
+    }
+  ]
+},
+
 { id:"set04", name:"Set 04 · 12-09 · Nowe sytuacje (HSK 2→3)",
   intro:"4 nieco trudniejsze dialogi w nowych sytuacjach (2 wypowiedzi na osobę) + proste, konkretne pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
   dialogs:[
