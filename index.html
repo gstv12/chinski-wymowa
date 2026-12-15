@@ -131,9 +131,19 @@ body.chunked .pin .sep{color:var(--rule)}
 .l-head h2{margin:0;font-size:1.05rem;font-weight:600}
 .l-head .l-btns{display:flex;gap:.4rem;flex-wrap:wrap}
 .l-head .l-btns button{font-family:var(--font-pin);font-size:.8rem;padding:.32rem .7rem}
-.l-prog{margin-top:.7rem;height:3px;background:var(--rule);border-radius:2px;overflow:hidden}
-.l-prog i{display:block;height:100%;width:0;background:var(--jade);transition:width .2s}
-.l-status{margin-top:.35rem;font-family:var(--font-pin);font-size:.74rem;color:var(--ink-soft);display:flex;justify-content:space-between;gap:.5rem}
+.l-turns{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.75rem}
+.l-turn{font-family:var(--font-pin);font-size:.76rem;padding:.28rem .62rem;border-radius:3px;
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink);display:inline-flex;align-items:center;gap:.35rem}
+.l-turn .dot{width:.42rem;height:.42rem;border-radius:50%;background:var(--jade);display:inline-block}
+.l-turn.f .dot{background:var(--warn)}
+.l-turn.selected{border-color:var(--jade);font-weight:600}
+.l-turn.f.selected{border-color:var(--warn)}
+.l-turn.active{background:var(--jade-lit);border-color:var(--jade);font-weight:600}
+.l-turn.f.active{background:rgba(154,90,30,.18);border-color:var(--warn)}
+.l-scrub{display:flex;align-items:center;gap:.6rem;margin-top:.65rem}
+.l-seek{flex:1;width:auto!important;height:4px;accent-color:var(--jade);cursor:pointer;margin:0}
+.l-time{font-family:var(--font-pin);font-variant-numeric:tabular-nums;font-size:.73rem;color:var(--ink-soft);min-width:5.2rem;text-align:right}
+.l-status{margin-top:.3rem;font-family:var(--font-pin);font-size:.74rem;color:var(--ink-soft);display:flex;justify-content:space-between;gap:.5rem}
 .dlg{list-style:none;margin:.85rem 0 0;padding:0;display:flex;flex-direction:column;gap:.4rem}
 .dlg-line{display:grid;grid-template-columns:4.5rem 1fr;gap:.65rem;padding:.6rem .8rem;background:var(--paper);
   border:1px solid var(--rule);border-radius:3px;cursor:pointer;transition:border-color .15s,background .15s}
@@ -1356,20 +1366,39 @@ const LISTENINGS = [
 }
 ];
 
-/* ============ wspólne odtwarzanie neuralne z tempem ============ */
-function playNeuralAt(text, dir, speed){
+/* ============ wspólne odtwarzanie neuralne z tempem i suwakiem ============ */
+function playNeuralAt(text, dir, speed, opts){
+  const startRatio = (opts && opts.startRatio) || 0;
+  const onTime = opts && opts.onTime;
   return new Promise(res=>{
     stopAudio();
     const url = 'audio/' + dir + '/' + audioId(text) + '.mp3';
     let settled = false;
+    const onMeta = ()=>{
+      if(startRatio > 0 && isFinite(player.duration) && player.duration > 0){
+        player.currentTime = Math.min(Math.max(0, player.duration - 0.05), startRatio * player.duration);
+      }
+      if(onTime) onTime(player.currentTime || 0, player.duration || 0);
+    };
+    const onTick = ()=>{
+      if(onTime) onTime(player.currentTime || 0, player.duration || 0);
+    };
+    const cleanup = ()=>{
+      player.removeEventListener('loadedmetadata', onMeta);
+      player.removeEventListener('timeupdate', onTick);
+      player.onended = player.onerror = null;
+    };
     const finish = ok => {
       if(settled) return; settled = true;
-      player.onended = player.onerror = null;
+      if(ok && onTime && isFinite(player.duration)) onTime(player.duration, player.duration);
+      cleanup();
       audioDone = null;
       if(!ok) speakBrowser(text, speed < 0.7).then(res);
       else res();
     };
-    audioDone = ()=>{ settled = true; player.onended = player.onerror = null; res(); };
+    audioDone = ()=>{ settled = true; cleanup(); res(); };
+    player.addEventListener('loadedmetadata', onMeta);
+    player.addEventListener('timeupdate', onTick);
     player.src = url;
     player.defaultPlaybackRate = speed;
     player.playbackRate = speed;
@@ -1387,6 +1416,7 @@ const lRate = document.getElementById('lRate'), lRateVal = document.getElementBy
 const lIntro = document.getElementById('lIntro'), lCards = document.getElementById('lCards');
 const lShowPinBtn = document.getElementById('lShowPin'), lShowPlBtn = document.getElementById('lShowPl');
 let activeL = LISTENINGS[0], lRunning = false, lPinOn = false, lPlOn = false;
+let activePlayingCard = null, lastInteractedCard = null;
 
 function syncLSpeedUI(){
   const v = (+lRate.value).toFixed(2);
@@ -1409,55 +1439,130 @@ lShowPlBtn.addEventListener('click',()=>{ lPlOn=!lPlOn; applyLToggles(); });
 
 function stopListening(){
   lRunning = false;
+  activePlayingCard = null;
   stopAudio();
   if(synth) synth.cancel();
   lCards.querySelectorAll('.l-card').forEach(c=>c.classList.remove('playing'));
   lCards.querySelectorAll('.dlg-line').forEach(x=>x.classList.remove('active'));
+  lCards.querySelectorAll('.l-turn').forEach(x=>x.classList.remove('active'));
 }
 
-async function playDialogCard(cardEl, dlg, startIdx=0, singleOnly=false){
+function markSelectedTurn(cardEl, idx){
+  cardEl._lastIdx = idx;
+  cardEl.querySelectorAll('.l-turn').forEach((b, j)=>b.classList.toggle('selected', j===idx));
+  const rep = cardEl.querySelector('.l-rep');
+  if(rep) rep.textContent = '↺ Powtórz #' + (idx + 1);
+}
+
+async function playDialogCard(cardEl, dlg, startIdx=0, singleOnly=false, startRatio=0){
   stopEverything();
   lRunning = true;
+  activePlayingCard = cardEl;
+  lastInteractedCard = cardEl;
   cardEl.classList.add('playing');
-  const prog = cardEl.querySelector('.l-prog i');
+  const seek = cardEl.querySelector('.l-seek');
+  const timeEl = cardEl.querySelector('.l-time');
   const st = cardEl.querySelector('.l-st');
   const cnt = cardEl.querySelector('.l-cnt');
   const lineEls = [...cardEl.querySelectorAll('.dlg-line')];
+  const turnBtns = [...cardEl.querySelectorAll('.l-turn')];
+
   for(let i=startIdx; i<dlg.lines.length; i++){
     if(!lRunning) break;
+    markSelectedTurn(cardEl, i);
     lineEls.forEach((el,j)=>el.classList.toggle('active', j===i));
-    cnt.textContent = (i+1) + ' / ' + dlg.lines.length;
-    st.textContent = 'Mówi: ' + dlg.lines[i].who + ' (' + (+lRate.value).toFixed(2) + '×)';
-    prog.style.width = (((i+1)/dlg.lines.length)*100) + '%';
-    await playNeuralAt(dlg.lines[i].zh, dlg.lines[i].sp, +lRate.value);
+    turnBtns.forEach((b,j)=>b.classList.toggle('active', j===i));
+    cnt.textContent = 'kwestia ' + (i+1) + ' / ' + dlg.lines.length;
+    st.textContent = (singleOnly ? 'Kwestia #' + (i+1) : 'Dialog') + ' · ' + dlg.lines[i].who + ' (' + (+lRate.value).toFixed(2) + '×)';
+    const ratio = (i === startIdx) ? startRatio : 0;
+    await playNeuralAt(dlg.lines[i].zh, dlg.lines[i].sp, +lRate.value, {
+      startRatio: ratio,
+      onTime: (curT, durT)=>{
+        if(cardEl._seeking) return;
+        cardEl._lastDur = durT || cardEl._lastDur || 0;
+        if(durT > 0){
+          seek.value = String(Math.round((curT / durT) * 1000));
+          timeEl.textContent = curT.toFixed(1) + ' / ' + durT.toFixed(1) + ' s';
+        }
+      }
+    });
     if(!lRunning || singleOnly) break;
     await new Promise(r=>setTimeout(r, 380));
   }
-  if(lRunning) st.textContent = singleOnly ? 'Gotowe.' : 'Koniec dialogu — możesz odsłuchać ponownie albo odpowiedzieć na pytania.';
+  if(lRunning){
+    const lastI = cardEl._lastIdx || 0;
+    st.textContent = singleOnly
+      ? 'Gotowe (kwestia #' + (lastI+1) + ') — kliknij „↺ Powtórz #' + (lastI+1) + '” albo wybierz inną kwestię.'
+      : 'Koniec dialogu — możesz powtórzyć pojedynczą kwestię (1–' + dlg.lines.length + ') bez odkrywania tekstu.';
+  }
   lRunning = false;
+  activePlayingCard = null;
   cardEl.classList.remove('playing');
   lineEls.forEach(el=>el.classList.remove('active'));
+  turnBtns.forEach(b=>b.classList.remove('active'));
 }
 
 function renderListeningSet(set){
   stopListening();
   activeL = set;
+  lastInteractedCard = null;
   lIntro.textContent = set.intro;
   lCards.innerHTML = '';
 
   set.dialogs.forEach(dlg=>{
     const card = document.createElement('article'); card.className = 'l-card';
+    card._dlg = dlg; card._lastIdx = 0; card._lastDur = 0; card._seeking = false;
+
     const head = document.createElement('div'); head.className = 'l-head';
     const h2 = document.createElement('h2'); h2.textContent = dlg.title;
     const btns = document.createElement('div'); btns.className = 'l-btns';
-    const playBtn = document.createElement('button'); playBtn.className = 'primary'; playBtn.textContent = 'Odtwórz dialog';
+    const playBtn = document.createElement('button'); playBtn.className = 'primary'; playBtn.textContent = 'Odtwórz całość';
+    const repBtn = document.createElement('button'); repBtn.className = 'l-rep'; repBtn.textContent = '↺ Powtórz #1';
+    repBtn.title = 'Powtórz tylko ostatnio słuchaną kwestię (bez pokazywania tekstu)';
     const textBtn = document.createElement('button'); textBtn.textContent = 'Pokaż tekst'; textBtn.setAttribute('aria-pressed','false');
-    btns.append(playBtn, textBtn);
+    btns.append(playBtn, repBtn, textBtn);
     head.append(h2, btns);
 
-    const prog = document.createElement('div'); prog.className = 'l-prog'; prog.innerHTML = '<i></i>';
+    const turns = document.createElement('div'); turns.className = 'l-turns';
+    dlg.lines.forEach((ln, idx)=>{
+      const tb = document.createElement('button');
+      tb.type = 'button';
+      tb.className = 'l-turn' + (ln.sp==='xiaoxiao' ? ' f' : '') + (idx===0 ? ' selected' : '');
+      tb.innerHTML = '<span class="dot"></span><span>' + (idx+1) + ' · ' + ln.who + '</span>';
+      tb.title = 'Odtwórz tylko kwestię #' + (idx+1) + ' (' + ln.who + ')';
+      tb.addEventListener('click', ()=>playDialogCard(card, dlg, idx, true, 0));
+      turns.appendChild(tb);
+    });
+
+    const scrub = document.createElement('div'); scrub.className = 'l-scrub';
+    const seek = document.createElement('input');
+    seek.type = 'range'; seek.className = 'l-seek'; seek.min = '0'; seek.max = '1000'; seek.value = '0';
+    seek.setAttribute('aria-label', 'Suwak czasu bieżącej wypowiedzi');
+    const timeEl = document.createElement('span'); timeEl.className = 'l-time'; timeEl.textContent = '0.0 / 0.0 s';
+    scrub.append(seek, timeEl);
+
+    seek.addEventListener('pointerdown', ()=>{ card._seeking = true; });
+    seek.addEventListener('input', ()=>{
+      card._seeking = true;
+      const dur = (activePlayingCard === card && isFinite(player.duration) && player.duration > 0)
+        ? player.duration : (card._lastDur || 0);
+      if(dur > 0){
+        const preview = (+seek.value / 1000) * dur;
+        timeEl.textContent = preview.toFixed(1) + ' / ' + dur.toFixed(1) + ' s';
+      }
+    });
+    seek.addEventListener('change', ()=>{
+      card._seeking = false;
+      const ratio = +seek.value / 1000;
+      if(activePlayingCard === card && lRunning && isFinite(player.duration) && player.duration > 0){
+        player.currentTime = Math.min(Math.max(0, player.duration - 0.05), ratio * player.duration);
+      } else {
+        playDialogCard(card, dlg, card._lastIdx || 0, true, ratio);
+      }
+    });
+
     const status = document.createElement('div'); status.className = 'l-status';
-    status.innerHTML = '<span class="l-st">Gotowe — kliknij „Odtwórz dialog”.</span><span class="l-cnt">0 / '+dlg.lines.length+'</span>';
+    status.innerHTML = '<span class="l-st">Kliknij „Odtwórz całość” albo pojedynczą kwestię (1–'+dlg.lines.length+').</span><span class="l-cnt">kwestia 1 / '+dlg.lines.length+'</span>';
 
     const ol = document.createElement('ol'); ol.className = 'dlg'; ol.hidden = true;
     dlg.lines.forEach((ln, idx)=>{
@@ -1471,10 +1576,11 @@ function renderListeningSet(set){
     });
     ol.addEventListener('click', e=>{
       const li = e.target.closest('.dlg-line'); if(!li) return;
-      playDialogCard(card, dlg, +li.dataset.idx, true);
+      playDialogCard(card, dlg, +li.dataset.idx, true, 0);
     });
 
-    playBtn.addEventListener('click', ()=>playDialogCard(card, dlg, 0, false));
+    playBtn.addEventListener('click', ()=>playDialogCard(card, dlg, 0, false, 0));
+    repBtn.addEventListener('click', ()=>playDialogCard(card, dlg, card._lastIdx || 0, true, 0));
     textBtn.addEventListener('click', ()=>{
       ol.hidden = !ol.hidden;
       textBtn.setAttribute('aria-pressed', String(!ol.hidden));
@@ -1491,8 +1597,9 @@ function renderListeningSet(set){
       qb.append(qz, qp); li.append(num, qb); ql.appendChild(li);
     });
 
-    card.append(head, prog, status, ol, ql);
+    card.append(head, turns, scrub, status, ol, ql);
     lCards.appendChild(card);
+    if(!lastInteractedCard) lastInteractedCard = card;
   });
   applyLToggles();
 }
@@ -1510,7 +1617,7 @@ renderListeningSet(LISTENINGS[0]);
 /* ============ przełączanie 2 podstron ============ */
 const TAB_DESCS = {
   zdania: 'Kliknij człon, żeby usłyszeć sam ten kawałek. Kliknij numer zdania, żeby usłyszeć całość.',
-  sluchanki: 'Krótkie dialogi (2 wypowiedzi na osobę) z regulacją tempa i pytaniami otwartymi — odpowiedzi wpisujesz w czacie.'
+  sluchanki: 'Odtwórz cały dialog albo kliknij pojedynczą kwestię (1–4) i przewijaj suwakiem bez odkrywania tekstu.'
 };
 let activeTab = 'zdania';
 
@@ -1545,6 +1652,11 @@ document.addEventListener('keydown',async e=>{
     if(e.key===' '){ e.preventDefault(); stopAll(); running=true; await playWhole(cur,false); running=false; }
     else if(e.key==='ArrowDown'){ e.preventDefault(); stopAll(); running=true; await playWhole(Math.min(rows.length-1,cur+1),false); running=false; }
     else if(e.key==='ArrowUp'){ e.preventDefault(); stopAll(); running=true; await playWhole(Math.max(0,cur-1),false); running=false; }
+  } else if(activeTab === 'sluchanki' && lastInteractedCard && lastInteractedCard._dlg){
+    const c = lastInteractedCard, d = c._dlg, idx = c._lastIdx || 0;
+    if(e.key===' '){ e.preventDefault(); playDialogCard(c, d, idx, true, 0); }
+    else if(e.key==='ArrowRight' || e.key==='ArrowDown'){ e.preventDefault(); playDialogCard(c, d, Math.min(d.lines.length-1, idx+1), true, 0); }
+    else if(e.key==='ArrowLeft' || e.key==='ArrowUp'){ e.preventDefault(); playDialogCard(c, d, Math.max(0, idx-1), true, 0); }
   }
 });
 
