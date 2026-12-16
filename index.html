@@ -960,6 +960,92 @@ document.getElementById('customClear').addEventListener('click',()=>{
    Każdy set ma 3–4 krótkie dialogi (2 wypowiedzi na osobę = 4 kwestie) + 2–3 pytania otwarte.
    sp: "xiaoxiao" (Kobieta) lub "yunxi" (Mężczyzna). */
 const LISTENINGS = [
+{ id:"set06", name:"Set 06 · 12-16 · Pociąg, kot, kolacja i przedszkole (HSK 2→3)",
+  intro:"4 krótkie dialogi w nowych sytuacjach (bilety do Warszawy, kot w domu, gotowanie kolacji, praca w przedszkolu) + proste pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
+  dialogs:[
+    { id:"d1", title:"Dialog 1 — 买火车票 (Bilety do Warszawy)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"明天去华沙的飞机票太贵了，我们坐火车去吧。",
+         pin:"Míngtiān qù Huáshā de fēijīpiào tài guì le, wǒmen zuò huǒchē qù ba.",
+         pl:"Bilety lotnicze do Warszawy na jutro są za drogie, pojedźmy pociągiem."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"好，坐火车要多长时间？",
+         pin:"Hǎo, zuò huǒchē yào duō cháng shíjiān?",
+         pl:"Dobrze, ile czasu jedzie się pociągiem?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"只要三个小时，上午九点上车，十二点就到了。",
+         pin:"Zhǐ yào sān ge xiǎoshí, shàngwǔ jiǔ diǎn shàngchē, shí'èr diǎn jiù dào le.",
+         pl:"Tylko trzy godziny: wsiadamy o dziewiątej rano i już o dwunastej jesteśmy na miejscu."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"那太方便了，你现在买两张票吧。",
+         pin:"Nà tài fāngbiàn le, nǐ xiànzài mǎi liǎng zhāng piào ba.",
+         pl:"To bardzo wygodne, kup teraz dwa bilety."}
+      ],
+      questions:[
+        {num:"1.1", zh:"他们为什么不坐飞机去华沙？", pl:"Dlaczego nie lecą do Warszawy samolotem?"},
+        {num:"1.2", zh:"坐火车去华沙要多长时间？几点上车？", pl:"Ile czasu jedzie się pociągiem do Warszawy i o której wsiadają?"}
+      ]
+    },
+    { id:"d2", title:"Dialog 2 — 家里的猫 (Kot w domu)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我记得你很喜欢动物，你家里有狗吗？",
+         pin:"Wǒ jìde nǐ hěn xǐhuan dòngwù, nǐ jiā li yǒu gǒu ma?",
+         pl:"Pamiętam, że bardzo lubisz zwierzęta — masz w domu psa?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"没有，我家房子太小了，只有一只黑色的猫。",
+         pin:"Méiyǒu, wǒ jiā fángzi tài xiǎo le, zhǐ yǒu yì zhī hēisè de māo.",
+         pl:"Nie, moje mieszkanie jest za małe, mam tylko jednego czarnego kota."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你的猫多大了？喜欢吃什么？",
+         pin:"Nǐ de māo duō dà le? Xǐhuan chī shénme?",
+         pl:"Ile lat ma twój kot? Co lubi jeść?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"已经两岁了，非常爱吃新鲜的鱼，每天还喝一点儿牛奶。",
+         pin:"Yǐjīng liǎng suì le, fēicháng ài chī xīnxiān de yú, měi tiān hái hē yìdiǎnr niúnǎi.",
+         pl:"Ma już dwa lata, bardzo lubi jeść świeże ryby i codziennie pije też trochę mleka."}
+      ],
+      questions:[
+        {num:"2.1", zh:"他家里有什么动物？是什么颜色的？", pl:"Jakie zwierzę on ma w domu i jakiego jest koloru?"},
+        {num:"2.2", zh:"他的猫多大了？喜欢吃什么、喝什么？", pl:"Ile lat ma jego kot i co lubi jeść oraz pić?"}
+      ]
+    },
+    { id:"d3", title:"Dialog 3 — 准备晚餐 (Przygotowanie kolacji)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"已经七点了，你饿不饿？我们今天晚餐吃什么？",
+         pin:"Yǐjīng qī diǎn le, nǐ è bu è? Wǒmen jīntiān wǎncān chī shénme?",
+         pl:"Już siódma, jesteś głodna? Co jemy dzisiaj na kolację?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我刚去超市买了鸡蛋和面条儿，我现在去厨房做。",
+         pin:"Wǒ gāng qù chāoshì mǎi le jīdàn hé miàntiáor, wǒ xiànzài qù chúfáng zuò.",
+         pl:"Dopiero co kupiłam w supermarkecie jajka i makaron, idę teraz do kuchni gotować."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"要我帮你吗？",
+         pin:"Yào wǒ bāng nǐ ma?",
+         pl:"Pomóc ci?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"不用，做面条儿很简单，十五分钟就好了，你先坐着看报纸吧。",
+         pin:"Bú yòng, zuò miàntiáor hěn jiǎndān, shíwǔ fēnzhōng jiù hǎo le, nǐ xiān zuò zhe kàn bàozhǐ ba.",
+         pl:"Nie trzeba, zrobienie makaronu jest bardzo proste, za piętnaście minut będzie gotowe — usiądź najpierw i poczytaj gazetę."}
+      ],
+      questions:[
+        {num:"3.1", zh:"她刚去超市买了什么？", pl:"Co ona dopiero co kupiła w supermarkecie?"},
+        {num:"3.2", zh:"做晚餐要多长时间？她让他先做什么？", pl:"Ile czasu zajmie zrobienie kolacji i co mu kazała najpierw robić?"}
+      ]
+    },
+    { id:"d4", title:"Dialog 4 — 幼儿园的工作 (Praca w przedszkolu)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你妹妹最近换工作了吗？她现在在哪儿上班？",
+         pin:"Nǐ mèimei zuìjìn huàn gōngzuò le ma? Tā xiànzài zài nǎr shàngbān?",
+         pl:"Czy twoja młodsza siostra zmieniła ostatnio pracę? Gdzie teraz pracuje?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"她现在在家附近的幼儿园工作，教孩子们唱歌和跳舞。",
+         pin:"Tā xiànzài zài jiā fùjìn de yòu'éryuán gōngzuò, jiāo háizimen chànggē hé tiàowǔ.",
+         pl:"Pracuje teraz w przedszkolu w pobliżu domu, uczy dzieci śpiewać i tańczyć."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"她对新工作满意吗？",
+         pin:"Tā duì xīn gōngzuò mǎnyì ma?",
+         pl:"Czy jest zadowolona z nowej pracy?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"非常满意，虽然每天有点儿累，但是离家很近，走路只要八分钟。",
+         pin:"Fēicháng mǎnyì, suīrán měi tiān yǒudiǎnr lèi, dànshì lí jiā hěn jìn, zǒulù zhǐ yào bā fēnzhōng.",
+         pl:"Bardzo zadowolona; chociaż codziennie jest trochę zmęczona, ma bardzo blisko z domu — pieszo to tylko osiem minut."}
+      ],
+      questions:[
+        {num:"4.1", zh:"他妹妹现在在哪儿工作？教孩子们做什么？", pl:"Gdzie pracuje teraz jego młodsza siostra i czego uczy dzieci?"},
+        {num:"4.2", zh:"幼儿园离她家远不远？走路要多长时间？", pl:"Czy przedszkole jest daleko od jej domu i ile zajmuje droga pieszo?"}
+      ]
+    }
+  ]
+},
+
 { id:"set05", name:"Set 05 · 12-14 · Codzienne rozmowy (HSK 2→3)",
   intro:"4 krótkie dialogi w nowych sytuacjach (hotel, dworzec, pytanie o drogę, rodzeństwo) + proste pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
   dialogs:[
