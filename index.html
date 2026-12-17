@@ -960,6 +960,92 @@ document.getElementById('customClear').addEventListener('click',()=>{
    Każdy set ma 3–4 krótkie dialogi (2 wypowiedzi na osobę = 4 kwestie) + 2–3 pytania otwarte.
    sp: "xiaoxiao" (Kobieta) lub "yunxi" (Mężczyzna). */
 const LISTENINGS = [
+{ id:"set07", name:"Set 07 · 12-17 · Kino, tenis, komputer i Japonia (HSK 2→3)",
+  intro:"4 krótkie dialogi w nowych sytuacjach (wieczorne kino, gra w tenisa, zakup komputera, wyjazd do Japonii) + proste pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
+  dialogs:[
+    { id:"d1", title:"Dialog 1 — 看电影 (Wieczorne wyjście do kina)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"今天晚上你有事吗？我们去看一个中国电影吧。",
+         pin:"Jīntiān wǎnshang nǐ yǒu shì ma? Wǒmen qù kàn yí ge Zhōngguó diànyǐng ba.",
+         pl:"Masz dziś wieczorem jakieś plany? Chodźmy obejrzeć chiński film."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"好，电影是几点开始的？",
+         pin:"Hǎo, diànyǐng shì jǐ diǎn kāishǐ de?",
+         pl:"Dobrze, o której zaczyna się film?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"八点开始，电影院就在公司后面，走路只要十分钟。",
+         pin:"Bā diǎn kāishǐ, diànyǐngyuàn jiù zài gōngsī hòumiàn, zǒulù zhǐ yào shí fēnzhōng.",
+         pl:"Zaczyna się o ósmej; kino jest tuż za firmą, pieszo to tylko dziesięć minut."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"太好了，那我们先在饭店吃点儿东西，再去电影院。",
+         pin:"Tài hǎo le, nà wǒmen xiān zài fàndiàn chī diǎnr dōngxi, zài qù diànyǐngyuàn.",
+         pl:"Świetnie, to zjedzmy najpierw coś w restauracji, a potem pójdziemy do kina."}
+      ],
+      questions:[
+        {num:"1.1", zh:"电影几点开始？电影院在哪儿？", pl:"O której zaczyna się film i gdzie jest kino?"},
+        {num:"1.2", zh:"去电影院以前，他们准备先做什么？", pl:"Co zamierzają najpierw zrobić przed pójściem do kina?"}
+      ]
+    },
+    { id:"d2", title:"Dialog 2 — 打网球 (Gra w tenisa)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"你网球打得真好！你学了多长时间了？",
+         pin:"Nǐ wǎngqiú dǎ de zhēn hǎo! Nǐ xué le duō cháng shíjiān le?",
+         pl:"Naprawdę świetnie grasz w tenisa! Jak długo się już uczysz?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我已经学了四年了，我爸爸以前教过我。",
+         pin:"Wǒ yǐjīng xué le sì nián le, wǒ bàba yǐqián jiāo guo wǒ.",
+         pl:"Uczę się już cztery lata, mój tata kiedyś mnie uczył."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"你经常去哪儿打网球？",
+         pin:"Nǐ jīngcháng qù nǎr dǎ wǎngqiú?",
+         pl:"Gdzie często chodzisz grać w tenisa?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我每个星期六上午都去公园旁边的学校打两个小时。",
+         pin:"Wǒ měi ge xīngqīliù shàngwǔ dōu qù gōngyuán pángbiān de xuéxiào dǎ liǎng ge xiǎoshí.",
+         pl:"W każdą sobotę rano chodzę grać dwie godziny do szkoły obok parku."}
+      ],
+      questions:[
+        {num:"2.1", zh:"她学网球学了几年了？是谁教她的？", pl:"Ile lat ona uczy się grać w tenisa i kto ją uczył?"},
+        {num:"2.2", zh:"她什么时候去打网球？每次打多长时间？", pl:"Kiedy chodzi grać w tenisa i jak długo gra za każdym razem?"}
+      ]
+    },
+    { id:"d3", title:"Dialog 3 — 买新电脑 (Zakup nowego komputera)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我看见你在看电脑，你以前的电脑怎么了？",
+         pin:"Wǒ kànjiàn nǐ zài kàn diànnǎo, nǐ yǐqián de diànnǎo zěnme le?",
+         pl:"Widzę, że oglądasz komputery — co się stało z twoim poprzednim komputerem?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"那台电脑太旧了，用了五年了，现在非常慢。",
+         pin:"Nà tái diànnǎo tài jiù le, yòng le wǔ nián le, xiànzài fēicháng màn.",
+         pl:"Tamten komputer jest za stary, używałem go pięć lat i teraz jest bardzo wolny."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你现在看的这台黑色电脑贵不贵？",
+         pin:"Nǐ xiànzài kàn de zhè tái hēisè diànnǎo guì bu guì?",
+         pl:"Czy ten czarny komputer, który teraz oglądasz, jest drogi?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"不太贵，比旁边那台大的便宜多了，我决定今天买。",
+         pin:"Bú tài guì, bǐ pángbiān nà tái dà de piányi duō le, wǒ juédìng jīntiān mǎi.",
+         pl:"Niezbyt drogi, o wiele tańszy niż tamten duży obok — postanowiłem kupić go dzisiaj."}
+      ],
+      questions:[
+        {num:"3.1", zh:"他以前的电脑用了几年了？现在有什么问题？", pl:"Ile lat używał poprzedniego komputera i jaki jest z nim teraz problem?"},
+        {num:"3.2", zh:"这台黑色的电脑贵吗？他决定什么时候买？", pl:"Czy ten czarny komputer jest drogi i kiedy on postanowił go kupić?"}
+      ]
+    },
+    { id:"d4", title:"Dialog 4 — 去日本旅游 (Wyjazd do Japonii)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"下个月放假的时候，你准备去哪儿旅游？",
+         pin:"Xià ge yuè fàngjià de shíhou, nǐ zhǔnbèi qù nǎr lǚyóu?",
+         pl:"Dokąd zamierzasz pojechać na wycieczkę w przyszłym miesiącu w czasie urlopu?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我和我哥哥准备坐飞机去日本玩七天。",
+         pin:"Wǒ hé wǒ gēge zhǔnbèi zuò fēijī qù Rìběn wán qī tiān.",
+         pl:"Razem ze starszym bratem zamierzamy polecieć samolotem do Japonii na siedem dni."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"你以前去过日本吗？",
+         pin:"Nǐ yǐqián qù guo Rìběn ma?",
+         pl:"Byłaś już kiedyś w Japonii?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"还没去过，这是我第一次去，我对日本的历史和文化很感兴趣。",
+         pin:"Hái méi qù guo, zhè shì wǒ dì-yī cì qù, wǒ duì Rìběn de lìshǐ hé wénhuà hěn gǎn xìngqù.",
+         pl:"Jeszcze nie byłam, to mój pierwszy raz — bardzo interesuję się japońską historią i kulturą."}
+      ],
+      questions:[
+        {num:"4.1", zh:"下个月她和谁去日本？准备去几天？", pl:"Z kim ona leci w przyszłym miesiącu do Japonii i na ile dni?"},
+        {num:"4.2", zh:"她以前去过日本吗？她对日本的什么感兴趣？", pl:"Czy była wcześniej w Japonii i czym w Japonii się interesuje?"}
+      ]
+    }
+  ]
+},
+
 { id:"set06", name:"Set 06 · 12-16 · Pociąg, kot, kolacja i przedszkole (HSK 2→3)",
   intro:"4 krótkie dialogi w nowych sytuacjach (bilety do Warszawy, kot w domu, gotowanie kolacji, praca w przedszkolu) + proste pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
   dialogs:[
