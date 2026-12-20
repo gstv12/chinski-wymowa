@@ -960,6 +960,92 @@ document.getElementById('customClear').addEventListener('click',()=>{
    Każdy set ma 3–4 krótkie dialogi (2 wypowiedzi na osobę = 4 kwestie) + 2–3 pytania otwarte.
    sp: "xiaoxiao" (Kobieta) lub "yunxi" (Mężczyzna). */
 const LISTENINGS = [
+{ id:"set08", name:"Set 08 · 12-20 · Ślub kolegi, drobne, słownik i czapka (HSK 2→3)",
+  intro:"4 krótkie dialogi z nowymi słówkami (ślub w Pekinie, brak drobnych w autobusie, pożyczenie słownika, czapka dla taty) + proste pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
+  dialogs:[
+    { id:"d1", title:"Dialog 1 — 朋友结婚 (Ślub przyjaciela w Pekinie)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你那个法国朋友还在北京工作吗？",
+         pin:"Nǐ nàge Fǎguó péngyou hái zài Běijīng gōngzuò ma?",
+         pl:"Czy tamten twój przyjaciel z Francji nadal pracuje w Pekinie?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"在，他在北京住了六年了，上个月还娶了一个中国老婆。",
+         pin:"Zài, tā zài Běijīng zhù le liù nián le, shàng ge yuè hái qǔ le yí ge Zhōngguó lǎopo.",
+         pl:"Tak, mieszka w Pekinie już sześć lat, a w zeszłym miesiącu ożenił się z Chinką."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"真好！你送给他们什么礼物了？",
+         pin:"Zhēn hǎo! Nǐ sòng gěi tāmen shénme lǐwù le?",
+         pl:"Super! Jaki prezent im dałeś?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"我买了一些法国红酒送给他们，他非常高兴，说很想自己的祖国。",
+         pin:"Wǒ mǎi le yìxiē Fǎguó hóngjiǔ sòng gěi tāmen, tā fēicháng gāoxìng, shuō hěn xiǎng zìjǐ de zǔguó.",
+         pl:"Kupiłem trochę francuskiego czerwonego wina i dałem im w prezencie; bardzo się ucieszył i powiedział, że tęskni za ojczyzną."}
+      ],
+      questions:[
+        {num:"1.1", zh:"那个法国朋友在北京住了几年了？上个月有什么好事？", pl:"Ile lat francuski przyjaciel mieszka w Pekinie i co dobrego wydarzyło się w zeszłym miesiącu?"},
+        {num:"1.2", zh:"他送给朋友什么礼物了？", pl:"Jaki prezent on dał przyjacielowi?"}
+      ]
+    },
+    { id:"d2", title:"Dialog 2 — 坐公共汽车 (Drobne na autobus)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"公共汽车来了！你有零钱吗？我忘了带零钱。",
+         pin:"Gōnggòng qìchē lái le! Nǐ yǒu língqián ma? Wǒ wàng le dài língqián.",
+         pl:"Autobus jedzie! Masz drobne? Zapomniałem wziąć drobnych."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我看看……我只有十块的，没有一两块的零钱。",
+         pin:"Wǒ kànkan…… wǒ zhǐ yǒu shí kuài de, méiyǒu yì liǎng kuài de língqián.",
+         pl:"Zobaczę… mam tylko dziesięciojuanówkę, nie mam drobnych po jednym czy dwa juany."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"那我们怎么买票？要先去旁边商店买东西换钱吗？",
+         pin:"Nà wǒmen zěnme mǎi piào? Yào xiān qù pángbiān shāngdiàn mǎi dōngxi huàn qián ma?",
+         pl:"To jak kupimy bilety? Musimy najpierw iść do sklepu obok coś kupić i rozmienić pieniądze?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"不用着急，在这个城市用手机买车票非常方便。",
+         pin:"Bú yòng zháojí, zài zhège chéngshì yòng shǒujī mǎi chēpiào fēicháng fāngbiàn.",
+         pl:"Nie trzeba się denerwować, w tym mieście kupowanie biletów telefonem jest bardzo wygodne."}
+      ],
+      questions:[
+        {num:"2.1", zh:"他们为什么不能用钱买公共汽车票？", pl:"Dlaczego nie mogą kupić biletu autobusowego za gotówkę?"},
+        {num:"2.2", zh:"最后他们准备怎么买票？", pl:"Jak w końcu zamierzają kupić bilet?"}
+      ]
+    },
+    { id:"d3", title:"Dialog 3 — 借词典 (Pożyczanie słownika)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"下个星期三我有汉语考试，我可以借你的汉语词典吗？",
+         pin:"Xià ge xīngqīsān wǒ yǒu Hànyǔ kǎoshì, wǒ kěyǐ jiè nǐ de Hànyǔ cídiǎn ma?",
+         pl:"W przyszłą środę mam egzamin z chińskiego — mogę pożyczyć twój słownik języka chińskiego?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"可以，你想借多久？",
+         pin:"Kěyǐ, nǐ xiǎng jiè duō jiǔ?",
+         pl:"Jasne, na jak długo chcesz go pożyczyć?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"借五天吧，我想在家认真复习新学的汉字，星期四上午在教室给你。",
+         pin:"Jiè wǔ tiān ba, wǒ xiǎng zài jiā rènzhēn fùxí xīn xué de Hànzì, xīngqīsì shàngwǔ zài jiàoshì gěi nǐ.",
+         pl:"Na pięć dni; chcę w domu porządnie powtórzyć nowo poznane znaki, w czwartek rano oddam ci w sali."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"没问题，晚上你也可以来图书馆，我们一起练习说话。",
+         pin:"Méi wèntí, wǎnshang nǐ yě kěyǐ lái túshūguǎn, wǒmen yìqǐ liànxí shuōhuà.",
+         pl:"Żaden problem, wieczorem możesz też przyjść do biblioteki, poćwiczymy razem mówienie."}
+      ],
+      questions:[
+        {num:"3.1", zh:"她的汉语考试是什么时候？她想借词典借几天？", pl:"Kiedy jest jej egzamin z chińskiego i na ile dni chce pożyczyć słownik?"},
+        {num:"3.2", zh:"他让她晚上去哪儿做什么？", pl:"Dokąd i po co on proponuje jej przyjść wieczorem?"}
+      ]
+    },
+    { id:"d4", title:"Dialog 4 — 买帽子送爸爸 (Kupowanie czapki dla taty)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"冬天快到了，我想买一个暖和的帽子送给我爸爸。",
+         pin:"Dōngtiān kuài dào le, wǒ xiǎng mǎi yí ge nuǎnhuo de màozi sòng gěi wǒ bàba.",
+         pl:"Zbliża się zima, chcę kupić ciepłą czapkę w prezencie dla mojego taty."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你看左边那个黑色的怎么样？不贵，只要六十块。",
+         pin:"Nǐ kàn zuǒbian nàge hēisè de zěnmeyàng? Bú guì, zhǐ yào liùshí kuài.",
+         pl:"Zobacz, jak ci się podoba tamta czarna po lewej? Niedroga, tylko sześćdziesiąt juanów."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"我爸爸爱运动，我觉得右边那个蓝色的更合适。",
+         pin:"Wǒ bàba ài yùndòng, wǒ juéde yòubian nàge lánsè de gèng héshì.",
+         pl:"Mój tata uwielbia sport, myślę, że tamta niebieska po prawej bardziej pasuje."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"对，那个蓝色的真漂亮，那我们就买蓝色的吧，只要七十五块。",
+         pin:"Duì, nàge lánsè de zhēn piàoliang, nà wǒmen jiù mǎi lánsè de ba, zhǐ yào qīshíwǔ kuài.",
+         pl:"Racja, tamta niebieska jest naprawdę ładna, to kupmy niebieską — kosztuje tylko siedemdziesiąt pięć juanów."}
+      ],
+      questions:[
+        {num:"4.1", zh:"他想给爸爸买什么？最后决定买什么颜色的？", pl:"Co on chce kupić tacie i na jaki kolor w końcu się decydują?"},
+        {num:"4.2", zh:"蓝色的帽子多少钱？比黑色的贵多少？", pl:"Ile kosztuje niebieska czapka i o ile jest droższa od czarnej?"}
+      ]
+    }
+  ]
+},
+
 { id:"set07", name:"Set 07 · 12-17 · Kino, tenis, komputer i Japonia (HSK 2→3)",
   intro:"4 krótkie dialogi w nowych sytuacjach (wieczorne kino, gra w tenisa, zakup komputera, wyjazd do Japonii) + proste pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
   dialogs:[
