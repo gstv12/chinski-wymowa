@@ -161,6 +161,21 @@ body.chunked .pin .sep{color:var(--rule)}
 .q-zh{font-family:var(--font-han);font-size:1.06rem;line-height:1.6}
 .q-pl{font-size:.84rem;color:var(--ink-soft);font-style:italic;margin-top:.1rem}
 
+/* ---- czytanko-słuchanki ---- */
+.r-chips{display:flex;flex-wrap:wrap;gap:.32rem;margin-top:.8rem}
+.r-chip{font-family:var(--font-pin);font-variant-numeric:tabular-nums;font-size:.74rem;min-width:1.95rem;
+  padding:.22rem .45rem;text-align:center;border-radius:3px;border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}
+.r-chip.selected{border-color:var(--jade);color:var(--ink);font-weight:600}
+.r-chip.active{background:var(--jade);border-color:var(--jade);color:#fff;font-weight:600}
+.r-text{margin-top:1rem;padding-top:.95rem;border-top:1px solid var(--rule)}
+.r-para{font-family:var(--font-han);font-size:clamp(1.18rem,3.8vw,1.38rem);line-height:2.0;letter-spacing:.02em;
+  margin:0 0 .85rem;text-indent:2em}
+.r-para:last-child{margin-bottom:0}
+.r-sent{cursor:pointer;border-radius:3px;padding:.08em .1em;transition:background .14s,box-shadow .14s}
+.r-sent:hover{background:var(--jade-ghost)}
+.r-sent.selected{box-shadow:inset 0 -2px 0 var(--rule)}
+.r-sent.active{background:var(--jade-lit);box-shadow:inset 0 -2px 0 var(--jade)}
+
 footer{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.84rem;color:var(--ink-soft)}
 footer kbd{font-family:var(--font-pin);font-size:.78em;border:1px solid var(--rule);
   border-radius:3px;padding:.05em .35em;background:var(--paper)}
@@ -184,6 +199,7 @@ footer p{margin:.5rem 0 0}
   <nav class="tabs" role="tablist" aria-label="Tryby nauki">
     <button class="tab" role="tab" data-tab="zdania" aria-selected="true">Zdania</button>
     <button class="tab" role="tab" data-tab="sluchanki" aria-selected="false">Słuchanki</button>
+    <button class="tab" role="tab" data-tab="czytanki" aria-selected="false">Czytanko-słuchanki</button>
   </nav>
 
   <!-- ==================== 1. ZDANIA ==================== -->
@@ -267,6 +283,41 @@ footer p{margin:.5rem 0 0}
 
     <p class="l-intro" id="lIntro"></p>
     <div class="l-cards" id="lCards"></div>
+  </section>
+
+  <!-- ==================== 3. CZYTANKO-SŁUCHANKI ==================== -->
+  <section id="view-czytanki" hidden>
+    <div class="bar">
+      <span class="ctl">
+        <label for="rSel">czytanka</label>
+        <select id="rSel"></select>
+      </span>
+
+      <button id="rStop">Stop</button>
+
+      <span class="ctl">
+        <label for="rRate">tempo</label>
+        <input type="range" id="rRate" min="0.5" max="1.15" step="0.05" value="0.80">
+        <span class="val" id="rRateVal">0.80×</span>
+      </span>
+
+      <span class="speed-pills" aria-label="Szybkie tempo czytanki">
+        <button type="button" data-rspeed="0.65">0.65×</button>
+        <button type="button" data-rspeed="0.80" class="on">0.80×</button>
+        <button type="button" data-rspeed="1.00">1.00×</button>
+      </span>
+
+      <span class="ctl">
+        <label for="rVoice">głos</label>
+        <select id="rVoice"></select>
+      </span>
+
+      <span class="toggles">
+        <button id="rShowText" aria-pressed="true">tekst</button>
+      </span>
+    </div>
+
+    <div class="l-cards" id="rCards"></div>
   </section>
 
   <footer>
@@ -1872,16 +1923,333 @@ lSel.addEventListener('change', ()=>{
 });
 renderListeningSet(LISTENINGS[0]);
 
-/* ============ przełączanie 2 podstron ============ */
+/* ============ 3. CZYTANKO-SŁUCHANKI ============ */
+/* AGENT: nową czytankę dopisuj NA POCZĄTKU tablicy READINGS:
+   { id:"cNN", name:"Czytanka NN · MM-DD · Tytuł", title:"Czytanka NN — Tytuł",
+     paragraphs:[ ["zdanie1。","zdanie2。"], ["zdanie3。"], ... ] } */
+const READINGS = [
+{ id:"c10",
+  name:"Czytanka 10 · 12-21 · 上网看世界",
+  title:"Czytanka 10 — 上网看世界",
+  paragraphs:[
+    [
+      "以前，大家想了解很多国家和城市，只能看报纸、读书或者看电视。",
+      "现在，我们的生活有了很大的变化。",
+      "每天只要用手机或者电脑上网，就能看见世界很多国家的新闻。"
+    ],
+    [
+      "我爸爸今年五十多岁了。",
+      "以前他很少上网，每天早上只喜欢坐在厨房里喝茶、看报纸上的新闻。",
+      "去年他生日的时候，我送给他一部新手机，还教他怎么上网。"
+    ],
+    [
+      "现在爸爸的变化真大！",
+      "他每天晚上都用手机看历史节目，而且开始听英国和法国的音乐了。",
+      "他说，看这些节目非常有意思，能帮助他了解世界的变化。"
+    ],
+    [
+      "我妹妹是个年轻的银行职员，虽然工作很忙，但是她对音乐非常着迷。",
+      "每天下班回家以后，她做晚餐的时候总是听好听的音乐，而且周末还上网看中国的音乐节目。"
+    ],
+    [
+      "我也经常上网学习汉语。",
+      "看见不认识的汉字，我就用手机上的词典找一找，非常方便，而且不用花钱。",
+      "最近我常常看中国的新闻，现在我对中国文化更了解了，汉语也提高了很多。"
+    ],
+    [
+      "可是，上网的时间也不能太长。",
+      "昨天晚上我看手机看了太久，今天早上眼睛有点儿不舒服。",
+      "我决定以后每天晚上只上网一个小时，然后去外边跑步、锻炼身体，多看看外边的世界。"
+    ]
+  ]
+}
+];
+
+const rSel = document.getElementById('rSel');
+const rRate = document.getElementById('rRate'), rRateVal = document.getElementById('rRateVal');
+const rVoiceSel = document.getElementById('rVoice');
+const rShowTextBtn = document.getElementById('rShowText');
+const rCards = document.getElementById('rCards');
+let activeR = READINGS[0], rRunning = false, rPaused = false, rSingleMode = false, rTextOn = true;
+let rRunToken = 0, activeReadingCard = null, rVoiceDir = NEURAL[0].dir;
+
+NEURAL.forEach(n=>{
+  const o = document.createElement('option'); o.value = n.dir; o.textContent = n.label; rVoiceSel.appendChild(o);
+});
+try{
+  const sv = localStorage.getItem('tw:rvoice');
+  if(sv && NEURAL.some(x=>x.dir===sv)){ rVoiceDir = sv; rVoiceSel.value = sv; }
+}catch(_){}
+rVoiceSel.addEventListener('change', ()=>{
+  rVoiceDir = rVoiceSel.value;
+  try{ localStorage.setItem('tw:rvoice', rVoiceDir); }catch(_){}
+});
+
+function syncRSpeedUI(){
+  const v = (+rRate.value).toFixed(2);
+  rRateVal.textContent = v + '×';
+  document.querySelectorAll('[data-rspeed]').forEach(b=>b.classList.toggle('on', (+b.dataset.rspeed).toFixed(2)===v));
+  if(rRunning && !player.paused) player.playbackRate = +rRate.value;
+}
+rRate.addEventListener('input', syncRSpeedUI);
+document.querySelectorAll('[data-rspeed]').forEach(b=>b.addEventListener('click', ()=>{ rRate.value = b.dataset.rspeed; syncRSpeedUI(); }));
+
+rTextOn = read('tw:rtext', true);
+function applyRToggles(){
+  rShowTextBtn.setAttribute('aria-pressed', String(rTextOn));
+  rCards.querySelectorAll('.r-text').forEach(el=>{ el.hidden = !rTextOn; });
+}
+rShowTextBtn.addEventListener('click', ()=>{ rTextOn = !rTextOn; store('tw:rtext', rTextOn); applyRToggles(); });
+
+function updateRButtons(cardEl){
+  if(!cardEl) return;
+  const idx = cardEl._lastIdx || 0;
+  const fromBtn = cardEl.querySelector('.r-from');
+  const oneBtn = cardEl.querySelector('.r-one');
+  if(oneBtn) oneBtn.textContent = '↺ Tylko #' + (idx + 1);
+  if(!fromBtn) return;
+  if(rRunning && activeReadingCard === cardEl){
+    fromBtn.textContent = rPaused ? ('▶ Wznów (#' + (idx + 1) + ')') : '⏸ Pauza';
+  } else {
+    fromBtn.textContent = '▶ Od zdania #' + (idx + 1);
+  }
+}
+
+function stopReading(){
+  rRunToken++;
+  rRunning = false;
+  rPaused = false;
+  activeReadingCard = null;
+  stopAudio();
+  if(synth) synth.cancel();
+  rCards.querySelectorAll('.l-card').forEach(c=>{
+    c.classList.remove('playing');
+    updateRButtons(c);
+  });
+  rCards.querySelectorAll('.r-sent').forEach(x=>x.classList.remove('active'));
+  rCards.querySelectorAll('.r-chip').forEach(x=>x.classList.remove('active'));
+}
+
+function markReadingSentence(cardEl, idx){
+  cardEl._lastIdx = idx;
+  cardEl.querySelectorAll('.r-sent').forEach((el, j)=>el.classList.toggle('selected', j===idx));
+  cardEl.querySelectorAll('.r-chip').forEach((el, j)=>el.classList.toggle('selected', j===idx));
+  updateRButtons(cardEl);
+}
+
+function togglePauseReading(cardEl, reading){
+  if(rRunning && activeReadingCard === cardEl){
+    if(!rPaused){
+      rPaused = true;
+      try{ player.pause(); }catch(_){}
+      const st = cardEl.querySelector('.l-st');
+      if(st) st.textContent = 'Pauza na zdaniu #' + ((cardEl._lastIdx||0)+1) + ' — kliknij „▶ Wznów”, żeby słuchać dalej.';
+      updateRButtons(cardEl);
+    } else {
+      rPaused = false;
+      const st = cardEl.querySelector('.l-st');
+      if(st) st.textContent = (rSingleMode ? 'Tylko zdanie #' : 'Ciągiem · zdanie #') + ((cardEl._lastIdx||0)+1) + ' (' + (+rRate.value).toFixed(2) + '×)';
+      updateRButtons(cardEl);
+      try{
+        if(player.src && player.paused && player.currentTime < (player.duration || 1e9)) player.play();
+      }catch(_){}
+    }
+  } else {
+    playReadingCard(cardEl, reading, cardEl._lastIdx || 0, false, 0);
+  }
+}
+
+async function playReadingCard(cardEl, reading, startIdx=0, singleOnly=false, startRatio=0){
+  const myToken = ++rRunToken;
+  stopAll();
+  stopListening();
+  stopAudio();
+  if(synth) synth.cancel();
+
+  const sents = cardEl._sents;
+  if(!sents || !sents.length) return;
+  startIdx = Math.max(0, Math.min(sents.length - 1, startIdx));
+
+  rRunning = true;
+  rPaused = false;
+  rSingleMode = singleOnly;
+  activeReadingCard = cardEl;
+  cardEl.classList.add('playing');
+
+  const seek = cardEl.querySelector('.l-seek');
+  const timeEl = cardEl.querySelector('.l-time');
+  const st = cardEl.querySelector('.l-st');
+  const cnt = cardEl.querySelector('.l-cnt');
+  const sentEls = [...cardEl.querySelectorAll('.r-sent')];
+  const chipEls = [...cardEl.querySelectorAll('.r-chip')];
+
+  for(let i = startIdx; i < sents.length; i++){
+    if(myToken !== rRunToken || !rRunning) return;
+    markReadingSentence(cardEl, i);
+    sentEls.forEach((el, j)=>el.classList.toggle('active', j===i));
+    chipEls.forEach((el, j)=>el.classList.toggle('active', j===i));
+    if(rTextOn && sentEls[i]){
+      const rect = sentEls[i].getBoundingClientRect();
+      if(rect.top < 110 || rect.bottom > window.innerHeight - 80){
+        sentEls[i].scrollIntoView({block:'center', behavior:'smooth'});
+      }
+    }
+    cnt.textContent = 'zdanie ' + (i + 1) + ' / ' + sents.length;
+    st.textContent = (singleOnly ? 'Tylko zdanie #' + (i + 1) : 'Ciągiem · zdanie #' + (i + 1)) + ' (' + (+rRate.value).toFixed(2) + '×)';
+
+    const ratio = (i === startIdx) ? startRatio : 0;
+    await playNeuralAt(sents[i], rVoiceDir, +rRate.value, {
+      startRatio: ratio,
+      onTime: (curT, durT)=>{
+        if(myToken !== rRunToken || cardEl._seeking) return;
+        cardEl._lastDur = durT || cardEl._lastDur || 0;
+        if(durT > 0){
+          seek.value = String(Math.round((curT / durT) * 1000));
+          timeEl.textContent = curT.toFixed(1) + ' / ' + durT.toFixed(1) + ' s';
+        }
+      }
+    });
+    if(myToken !== rRunToken || !rRunning) return;
+    if(singleOnly) break;
+
+    let waited = 0;
+    while((waited < 320 || rPaused) && myToken === rRunToken && rRunning){
+      await new Promise(r=>setTimeout(r, 80));
+      if(!rPaused) waited += 80;
+    }
+    if(myToken !== rRunToken || !rRunning) return;
+  }
+
+  if(myToken !== rRunToken) return;
+  const lastI = cardEl._lastIdx || 0;
+  rRunning = false;
+  rPaused = false;
+  activeReadingCard = null;
+  cardEl.classList.remove('playing');
+  sentEls.forEach(el=>el.classList.remove('active'));
+  chipEls.forEach(el=>el.classList.remove('active'));
+  updateRButtons(cardEl);
+  st.textContent = singleOnly
+    ? 'Gotowe (zdanie #' + (lastI + 1) + ') — kliknij dowolne zdanie, żeby słuchać ciągiem od niego.'
+    : 'Koniec czytanki — kliknij dowolne zdanie lub jego numer, żeby odtworzyć od wybranego miejsca.';
+}
+
+function renderReading(reading){
+  stopReading();
+  activeR = reading;
+  rCards.innerHTML = '';
+
+  const sents = [];
+  reading.paragraphs.forEach(p=>p.forEach(s=>sents.push(s)));
+
+  const card = document.createElement('article'); card.className = 'l-card';
+  card._reading = reading; card._sents = sents; card._lastIdx = 0; card._lastDur = 0; card._seeking = false;
+
+  const head = document.createElement('div'); head.className = 'l-head';
+  const h2 = document.createElement('h2'); h2.textContent = reading.title;
+  const btns = document.createElement('div'); btns.className = 'l-btns';
+  const allBtn = document.createElement('button'); allBtn.className = 'primary'; allBtn.textContent = '▶ Od początku';
+  const fromBtn = document.createElement('button'); fromBtn.className = 'r-from'; fromBtn.textContent = '▶ Od zdania #1';
+  fromBtn.title = 'Odtwarzaj ciągiem od wybranego zdania (lub zapauzuj/wznów)';
+  const oneBtn = document.createElement('button'); oneBtn.className = 'r-one'; oneBtn.textContent = '↺ Tylko #1';
+  oneBtn.title = 'Odtwórz wyłącznie bieżące zdanie bez przechodzenia dalej';
+  btns.append(allBtn, fromBtn, oneBtn);
+  head.append(h2, btns);
+
+  const chips = document.createElement('div'); chips.className = 'r-chips';
+  sents.forEach((_, idx)=>{
+    const cb = document.createElement('button');
+    cb.type = 'button';
+    cb.className = 'r-chip' + (idx===0 ? ' selected' : '');
+    cb.textContent = String(idx + 1);
+    cb.title = 'Odtwarzaj ciągiem od zdania #' + (idx + 1);
+    cb.addEventListener('click', ()=>playReadingCard(card, reading, idx, false, 0));
+    chips.appendChild(cb);
+  });
+
+  const scrub = document.createElement('div'); scrub.className = 'l-scrub';
+  const seek = document.createElement('input');
+  seek.type = 'range'; seek.className = 'l-seek'; seek.min = '0'; seek.max = '1000'; seek.value = '0';
+  seek.setAttribute('aria-label', 'Suwak czasu bieżącego zdania');
+  const timeEl = document.createElement('span'); timeEl.className = 'l-time'; timeEl.textContent = '0.0 / 0.0 s';
+  scrub.append(seek, timeEl);
+
+  seek.addEventListener('pointerdown', ()=>{ card._seeking = true; });
+  seek.addEventListener('input', ()=>{
+    card._seeking = true;
+    const dur = (activeReadingCard === card && isFinite(player.duration) && player.duration > 0)
+      ? player.duration : (card._lastDur || 0);
+    if(dur > 0){
+      const preview = (+seek.value / 1000) * dur;
+      timeEl.textContent = preview.toFixed(1) + ' / ' + dur.toFixed(1) + ' s';
+    }
+  });
+  seek.addEventListener('change', ()=>{
+    card._seeking = false;
+    const ratio = +seek.value / 1000;
+    if(activeReadingCard === card && rRunning && isFinite(player.duration) && player.duration > 0){
+      player.currentTime = Math.min(Math.max(0, player.duration - 0.05), ratio * player.duration);
+    } else {
+      playReadingCard(card, reading, card._lastIdx || 0, false, ratio);
+    }
+  });
+
+  const status = document.createElement('div'); status.className = 'l-status';
+  status.innerHTML = '<span class="l-st">Kliknij dowolne zdanie w tekście (lub numer 1–' + sents.length + '), żeby słuchać ciągiem od tego miejsca.</span><span class="l-cnt">zdanie 1 / ' + sents.length + '</span>';
+
+  const textBox = document.createElement('div'); textBox.className = 'r-text';
+  let flatIdx = 0;
+  reading.paragraphs.forEach(para=>{
+    const p = document.createElement('p'); p.className = 'r-para';
+    para.forEach(sent=>{
+      const idx = flatIdx++;
+      const sp = document.createElement('span');
+      sp.className = 'r-sent' + (idx===0 ? ' selected' : '');
+      sp.dataset.idx = String(idx);
+      sp.tabIndex = 0;
+      sp.setAttribute('role', 'button');
+      sp.title = 'Zdanie #' + (idx + 1) + ' — kliknij, żeby słuchać od tego miejsca';
+      sp.textContent = sent;
+      sp.addEventListener('click', ()=>playReadingCard(card, reading, idx, false, 0));
+      sp.addEventListener('keydown', e=>{
+        if(e.key==='Enter' || e.key===' '){ e.preventDefault(); playReadingCard(card, reading, idx, false, 0); }
+      });
+      p.appendChild(sp);
+    });
+    textBox.appendChild(p);
+  });
+
+  allBtn.addEventListener('click', ()=>playReadingCard(card, reading, 0, false, 0));
+  fromBtn.addEventListener('click', ()=>togglePauseReading(card, reading));
+  oneBtn.addEventListener('click', ()=>playReadingCard(card, reading, card._lastIdx || 0, true, 0));
+
+  card.append(head, chips, scrub, status, textBox);
+  rCards.appendChild(card);
+  applyRToggles();
+}
+
+document.getElementById('rStop').addEventListener('click', stopReading);
+READINGS.forEach(item=>{
+  const o = document.createElement('option'); o.value = item.id; o.textContent = item.name; rSel.appendChild(o);
+});
+rSel.addEventListener('change', ()=>{
+  const f = READINGS.find(x=>x.id===rSel.value);
+  if(f) renderReading(f);
+});
+renderReading(READINGS[0]);
+
+/* ============ przełączanie 3 podstron ============ */
 const TAB_DESCS = {
   zdania: 'Kliknij człon, żeby usłyszeć sam ten kawałek. Kliknij numer zdania, żeby usłyszeć całość.',
-  sluchanki: 'Odtwórz cały dialog albo kliknij pojedynczą kwestię (1–4) i przewijaj suwakiem bez odkrywania tekstu.'
+  sluchanki: 'Odtwórz cały dialog albo kliknij pojedynczą kwestię (1–4) i przewijaj suwakiem bez odkrywania tekstu.',
+  czytanki: 'Kliknij dowolne zdanie w tekście (albo jego numer), żeby słuchać ciągiem od tego miejsca.'
 };
 let activeTab = 'zdania';
 
 function stopEverything(){
   stopAll();
   stopListening();
+  stopReading();
 }
 
 function switchTab(tab, pushHash=true){
@@ -1889,7 +2257,7 @@ function switchTab(tab, pushHash=true){
   stopEverything();
   activeTab = tab;
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===tab)));
-  ['zdania','sluchanki'].forEach(t=>{
+  ['zdania','sluchanki','czytanki'].forEach(t=>{
     document.getElementById('view-'+t).hidden = (t !== tab);
   });
   document.getElementById('mastDesc').textContent = TAB_DESCS[tab];
@@ -1904,7 +2272,7 @@ window.addEventListener('hashchange', ()=>{
 
 /* ============ klawiatura ============ */
 document.addEventListener('keydown',async e=>{
-  if(e.target.matches('input,select,button,textarea,.ck,.num')) return;
+  if(e.target.matches('input,select,button,textarea,.ck,.num,.r-sent')) return;
   if(e.key==='Escape'){ stopEverything(); return; }
   if(activeTab === 'zdania'){
     if(e.key===' '){ e.preventDefault(); stopAll(); running=true; await playWhole(cur,false); running=false; }
@@ -1915,6 +2283,13 @@ document.addEventListener('keydown',async e=>{
     if(e.key===' '){ e.preventDefault(); playDialogCard(c, d, idx, true, 0); }
     else if(e.key==='ArrowRight' || e.key==='ArrowDown'){ e.preventDefault(); playDialogCard(c, d, Math.min(d.lines.length-1, idx+1), true, 0); }
     else if(e.key==='ArrowLeft' || e.key==='ArrowUp'){ e.preventDefault(); playDialogCard(c, d, Math.max(0, idx-1), true, 0); }
+  } else if(activeTab === 'czytanki'){
+    const c = rCards.querySelector('.l-card');
+    if(!c || !c._reading) return;
+    const idx = c._lastIdx || 0, n = c._sents.length;
+    if(e.key===' '){ e.preventDefault(); togglePauseReading(c, c._reading); }
+    else if(e.key==='ArrowRight' || e.key==='ArrowDown'){ e.preventDefault(); playReadingCard(c, c._reading, Math.min(n-1, idx+1), false, 0); }
+    else if(e.key==='ArrowLeft' || e.key==='ArrowUp'){ e.preventDefault(); playReadingCard(c, c._reading, Math.max(0, idx-1), false, 0); }
   }
 });
 
