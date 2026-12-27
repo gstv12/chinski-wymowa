@@ -1011,6 +1011,92 @@ document.getElementById('customClear').addEventListener('click',()=>{
    Każdy set ma 3–4 krótkie dialogi (2 wypowiedzi na osobę = 4 kwestie) + 2–3 pytania otwarte.
    sp: "xiaoxiao" (Kobieta) lub "yunxi" (Mężczyzna). */
 const LISTENINGS = [
+{ id:"set09", name:"Set 09 · 12-27 · Bank, wiadomości, wyścigi i nowy kierownik (HSK 2→3)",
+  intro:"4 krótkie dialogi wyłącznie z dotychczasowej bazy znaków (przed Czytanką 11) + proste pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
+  dialogs:[
+    { id:"d1", title:"Dialog 1 — 去银行换钱 (Przed zamknięciem banku)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"现在已经下午四点半了，你这么着急要去哪儿？",
+         pin:"Xiànzài yǐjīng xiàwǔ sì diǎn bàn le, nǐ zhème zháojí yào qù nǎr?",
+         pl:"Jest już wpół do piątej po południu, dokąd tak się spieszysz?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我要去地铁站旁边的那家银行换一些钱。",
+         pin:"Wǒ yào qù dìtiězhàn pángbiān de nà jiā yínháng huàn yìxiē qián.",
+         pl:"Muszę iść do tamtego banku obok stacji metra wymienić trochę pieniędzy."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"那家银行下午几点关门？走路去要多长时间？",
+         pin:"Nà jiā yínháng xiàwǔ jǐ diǎn guānmén? Zǒulù qù yào duō cháng shíjiān?",
+         pl:"O której po południu zamyka się tamten bank? Ile zajmie dojście pieszo?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"五点关门，离公司很近，走路只要六分钟。",
+         pin:"Wǔ diǎn guānmén, lí gōngsī hěn jìn, zǒulù zhǐ yào liù fēnzhōng.",
+         pl:"Zamykają o piątej; jest bardzo blisko firmy, pieszo to tylko sześć minut."}
+      ],
+      questions:[
+        {num:"1.1", zh:"她要去银行做什么？那家银行在哪儿？", pl:"Po co ona idzie do banku i gdzie jest ten bank?"},
+        {num:"1.2", zh:"银行几点关门？走路去要多长时间？", pl:"O której zamykają bank i ile zajmuje droga pieszo?"}
+      ]
+    },
+    { id:"d2", title:"Dialog 2 — 听新闻学汉语 (Wiadomości w metrze)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你的汉语提高得真快，你每天是怎么练习的？",
+         pin:"Nǐ de Hànyǔ tígāo de zhēn kuài, nǐ měi tiān shì zěnme liànxí de?",
+         pl:"Twój chiński poprawia się naprawdę szybko — jak codziennie ćwiczysz?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"我每天早上坐地铁去上班的时候，都用手机听二十分钟中国新闻。",
+         pin:"Wǒ měi tiān zǎoshang zuò dìtiě qù shàngbān de shíhou, dōu yòng shǒujī tīng èrshí fēnzhōng Zhōngguó xīnwén.",
+         pl:"Codziennie rano w metrze w drodze do pracy słucham na telefonie przez dwadzieścia minut chińskich wiadomości."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"中国新闻说得太快了，你能听懂吗？",
+         pin:"Zhōngguó xīnwén shuō de tài kuài le, nǐ néng tīngdǒng ma?",
+         pl:"Chińskie wiadomości mówią za szybko — jesteś w stanie zrozumieć?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"以前听不懂，现在已经能听懂很多了，而且能了解中国的变化。",
+         pin:"Yǐqián tīng bu dǒng, xiànzài yǐjīng néng tīngdǒng hěn duō le, érqiě néng liǎojiě Zhōngguó de biànhuà.",
+         pl:"Wcześniej nie rozumiałem, teraz rozumiem już sporo, a do tego mogę poznać zmiany w Chinach."}
+      ],
+      questions:[
+        {num:"2.1", zh:"他每天什么时候听中国新闻？每次听多长时间？", pl:"Kiedy on codziennie słucha chińskich wiadomości i jak długo za każdym razem?"},
+        {num:"2.2", zh:"听中国新闻还能帮助他了解什么？", pl:"Co jeszcze pomaga mu poznać słuchanie chińskich wiadomości?"}
+      ]
+    },
+    { id:"d3", title:"Dialog 3 — 周末看赛车 (Bilety na wyścigi)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"这个星期天下午我有两张赛车的票，你想不想和我一起去？",
+         pin:"Zhège xīngqītiān xiàwǔ wǒ yǒu liǎng zhāng sàichē de piào, nǐ xiǎng bu xiǎng hé wǒ yìqǐ qù?",
+         pl:"Na tę niedzielę po południu mam dwa bilety na wyścigi samochodowe — chcesz pójść ze mną?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"太好了！我弟弟对赛车非常着迷，我也很想看看。",
+         pin:"Tài hǎo le! Wǒ dìdi duì sàichē fēicháng zháomí, wǒ yě hěn xiǎng kànkan.",
+         pl:"Świetnie! Mój młodszy brat ma bzika na punkcie wyścigów, ja też bardzo chciałam zobaczyć."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"那儿离我家有点儿远，我们星期天一点半在火车站前面见吧。",
+         pin:"Nàr lí wǒ jiā yǒudiǎnr yuǎn, wǒmen xīngqītiān yì diǎn bàn zài huǒchēzhàn qiánmiàn jiàn ba.",
+         pl:"To trochę daleko od mojego domu, spotkajmy się w niedzielę o pierwszej trzydzieści przed dworcem kolejowym."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"没问题，星期天可能刮风，你别忘了多穿一件暖和的衣服。",
+         pin:"Méi wèntí, xīngqītiān kěnéng guāfēng, nǐ bié wàng le duō chuān yí jiàn nuǎnhuo de yīfu.",
+         pl:"Żaden problem; w niedzielę może wiać wiatr, nie zapomnij założyć jednego ciepłego ubrania więcej."}
+      ],
+      questions:[
+        {num:"3.1", zh:"他们星期天下午准备去看什么？几点在哪儿见？", pl:"Co zamierzają pójść obejrzeć w niedzielę po południu oraz o której i gdzie się spotykają?"},
+        {num:"3.2", zh:"星期天天气可能怎么样？她让他别忘了做什么？", pl:"Jaka może być pogoda w niedzielę i o czym ona przypomina mu nie zapomnieć?"}
+      ]
+    },
+    { id:"d4", title:"Dialog 4 — 新经理的习惯 (Nawyki nowego kierownika)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你们公司的新经理多大了？看起来非常年轻！",
+         pin:"Nǐmen gōngsī de xīn jīnglǐ duō dà le? Kàn qǐlai fēicháng niánqīng!",
+         pl:"Ile lat ma nowy kierownik waszej firmy? Wygląda bardzo młodo!"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"他今年已经四十八岁了，因为每天都锻炼身体，所以很健康。",
+         pin:"Tā jīnnián yǐjīng sìshíbā suì le, yīnwèi měi tiān dōu duànliàn shēntǐ, suǒyǐ hěn jiànkāng.",
+         pl:"Ma w tym roku już czterdzieści osiem lat; ponieważ codziennie ćwiczy fizycznie, jest bardzo zdrowy."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"他喜欢做什么运动？",
+         pin:"Tā xǐhuan zuò shénme yùndòng?",
+         pl:"Jaki sport lubi uprawiać?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"他每天早上六点去游泳，而且从不喝酒，只喝茶和白开水。",
+         pin:"Tā měi tiān zǎoshang liù diǎn qù yóuyǒng, érqiě cóngbù hē jiǔ, zhǐ hē chá hé báikāishuǐ.",
+         pl:"Codziennie o szóstej rano chodzi pływać, a do tego nigdy nie pije alkoholu — pije tylko herbatę i przegotowaną wodę."}
+      ],
+      questions:[
+        {num:"4.1", zh:"新经理今年多大了？他为什么很健康？", pl:"Ile lat ma w tym roku nowy kierownik i dlaczego jest bardzo zdrowy?"},
+        {num:"4.2", zh:"他每天早上做什么运动？他只喝什么、从不喝什么？", pl:"Jaki sport uprawia codziennie rano? Co tylko pije, a czego nigdy nie pije?"}
+      ]
+    }
+  ]
+},
+
 { id:"set08", name:"Set 08 · 12-20 · Ślub kolegi, drobne, słownik i czapka (HSK 2→3)",
   intro:"4 krótkie dialogi z nowymi słówkami (ślub w Pekinie, brak drobnych w autobusie, pożyczenie słownika, czapka dla taty) + proste pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
   dialogs:[
@@ -1928,6 +2014,40 @@ renderListeningSet(LISTENINGS[0]);
    { id:"cNN", name:"Czytanka NN · MM-DD · Tytuł", title:"Czytanka NN — Tytuł",
      paragraphs:[ ["zdanie1。","zdanie2。"], ["zdanie3。"], ... ] } */
 const READINGS = [
+{ id:"c11",
+  name:"Czytanka 11 · 12-27 · 请客人来家里吃饭",
+  title:"Czytanka 11 — 请客人来家里吃饭",
+  paragraphs:[
+    [
+      "昨天是星期六，我和老婆请了四个客人来我们家吃晚餐。",
+      "这些客人都是我们以前在学校认识的好朋友，大家已经很久没见了。"
+    ],
+    [
+      "客人来以前，我们先一起打扫了房子。",
+      "我认真打扫了每个房间，老婆在厨房里洗了很多盘子和杯子，桌子和椅子也都很干净。"
+    ],
+    [
+      "下午三点，我看看冰箱里有什么，发现冰箱里只有鸡蛋和牛奶，没有肉和水果。",
+      "我就去附近的超市买了羊肉、鱼和很多新鲜的香蕉，还在超市旁边的小商店买了一个漂亮的蛋糕。"
+    ],
+    [
+      "回家以后，老婆在厨房里做羊肉和鱼，我也进去帮忙。",
+      "因为今天菜很多，老婆让我帮忙洗香蕉和苹果。",
+      "洗完以后，大的盘子里有新鲜的香蕉和苹果，小的盘子里有漂亮的蛋糕。"
+    ],
+    [
+      "晚上六点半，客人们都到了，还送给我们一些法国红酒。",
+      "大家坐在桌子旁边，吃热菜、喝红酒和冰箱里的果汁，还听了好听的音乐，说了很多有意思的故事。",
+      "最后，大家一起吃了那个甜蛋糕，每个人都非常满意。"
+    ],
+    [
+      "晚上十点半，客人们准备回家的时候，有两个朋友还想帮忙洗盘子、打扫厨房。",
+      "我说时间已经很晚了，不用帮忙，明天早上我自己打扫就好了。",
+      "虽然昨天有点儿累，但是我们心情非常好。"
+    ]
+  ]
+},
+
 { id:"c10",
   name:"Czytanka 10 · 12-21 · 上网看世界",
   title:"Czytanka 10 — 上网看世界",
