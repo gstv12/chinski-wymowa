@@ -1011,6 +1011,92 @@ document.getElementById('customClear').addEventListener('click',()=>{
    Każdy set ma 3–4 krótkie dialogi (2 wypowiedzi na osobę = 4 kwestie) + 2–3 pytania otwarte.
    sp: "xiaoxiao" (Kobieta) lub "yunxi" (Mężczyzna). */
 const LISTENINGS = [
+{ id:"set11", name:"Set 11 · 12-31 · Zmiana biletu, biały kot, piłka i prezent (HSK 2→3)",
+  intro:"4 krótkie dialogi wyłącznie z dotychczasowej bazy znaków (w tym z Czytanki 12, bez słów z Czytanki 13) + proste pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
+  dialogs:[
+    { id:"d1", title:"Dialog 1 — 换飞机票 (Zmiana biletu lotniczego)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"你不是明天早上坐飞机去英国吗？行李准备好了吗？",
+         pin:"Nǐ bú shì míngtiān zǎoshang zuò fēijī qù Yīngguó ma? Xíngli zhǔnbèi hǎo le ma?",
+         pl:"Czy nie lecisz jutro rano samolotem do Anglii? Bagaż gotowy?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"行李昨天就准备好了，但是我今天下午要换明天的飞机票。",
+         pin:"Xíngli zuótiān jiù zhǔnbèi hǎo le, dànshì wǒ jīntiān xiàwǔ yào huàn míngtiān de fēijīpiào.",
+         pl:"Bagaż był gotowy już wczoraj, ale dziś po południu muszę wymienić jutrzejszy bilet lotniczy."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"为什么要换票？不是上午九点的飞机吗？",
+         pin:"Wèishénme yào huàn piào? Bú shì shàngwǔ jiǔ diǎn de fēijī ma?",
+         pl:"Dlaczego musisz wymienić bilet? Czy to nie samolot o dziewiątej rano?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"公司突然有事，我明天不能去了，要下个星期二再去。",
+         pin:"Gōngsī tūrán yǒu shì, wǒ míngtiān bù néng qù le, yào xià ge xīngqī'èr zài qù.",
+         pl:"W firmie nagle wyszła ważna sprawa, jutro nie mogę lecieć — polecę dopiero w przyszły wtorek."}
+      ],
+      questions:[
+        {num:"1.1", zh:"他为什么换飞机票？什么时候再去？", pl:"Dlaczego wymienia bilet lotniczy i kiedy poleci?"},
+        {num:"1.2", zh:"他本来坐几点去英国的飞机？行李准备好了吗？", pl:"O której pierwotnie miał samolot do Anglii i czy bagaż jest gotowy?"}
+      ]
+    },
+    { id:"d2", title:"Dialog 2 — 找猫 (Szukanie kota)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"你看见我的白猫了吗？房间里和厨房里都没有。",
+         pin:"Nǐ kànjiàn wǒ de bái māo le ma? Fángjiān li hé chúfáng li dōu méiyǒu.",
+         pl:"Widziałaś mojego białego kota? Nie ma go ani w pokoju, ani w kuchni."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"我刚才看见白猫在椅子下面睡觉呢，现在不在那儿吗？",
+         pin:"Wǒ gāngcái kànjiàn bái māo zài yǐzi xiàmian shuìjiào ne, xiànzài bú zài nàr ma?",
+         pl:"Przed chwilą widziałam, jak spał pod krzesłem — teraz go tam nie ma?"},
+        {sp:"yunxi", who:"Mężczyzna", zh:"不在，桌子上也没有。猫是不是跑出去了？",
+         pin:"Bú zài, zhuōzi shàng yě méiyǒu. Māo shì bu shì pǎo chūqù le?",
+         pl:"Nie ma, na stole też nie. Czy kot przypadkiem nie wybiegł na zewnątrz?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"别着急，门关着呢，猫一定还在家里，我们一起找找吧。",
+         pin:"Bié zháojí, mén guān zhe ne, māo yídìng hái zài jiā li, wǒmen yìqǐ zhǎozhao ba.",
+         pl:"Nie denerwuj się, drzwi są zamknięte, kot na pewno wciąż jest w domu — poszukajmy razem."}
+      ],
+      questions:[
+        {num:"2.1", zh:"他的猫是什么颜色的？她刚才看见猫在哪儿睡觉？", pl:"Jakiego koloru jest jego kot i gdzie ona widziała go śpiącego przed chwilą?"},
+        {num:"2.2", zh:"猫跑出去了吗？为什么？", pl:"Czy kot wybiegł na zewnątrz? Dlaczego?"}
+      ]
+    },
+    { id:"d3", title:"Dialog 3 — 周末踢足球 (Piłka nożna w sobotę)",
+      lines:[
+        {sp:"xiaoxiao", who:"Kobieta", zh:"星期六下午你去学校踢足球吗？我弟弟也想去。",
+         pin:"Xīngqīliù xiàwǔ nǐ qù xuéxiào tī zúqiú ma? Wǒ dìdi yě xiǎng qù.",
+         pl:"Idziesz w sobotę po południu do szkoły pograć w piłkę? Mój młodszy brat też chce iść."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"去，我们下午三点半在学校门旁边见，一起踢两个小时。",
+         pin:"Qù, wǒmen xiàwǔ sān diǎn bàn zài xuéxiào mén pángbiān jiàn, yìqǐ tī liǎng ge xiǎoshí.",
+         pl:"Idę, spotykamy się o wpół do czwartej przy bramie szkoły i gramy razem dwie godziny."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"天气节目说星期六下午可能会刮风，还很冷。",
+         pin:"Tiānqì jiémù shuō xīngqīliù xiàwǔ kěnéng huì guāfēng, hái hěn lěng.",
+         pl:"Prognoza pogody mówi, że w sobotę po południu może wiać wiatr i będzie zimno."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"没关系，多穿一件暖和的衣服就好了，踢球的时候不会冷的。",
+         pin:"Méiguānxi, duō chuān yí jiàn nuǎnhuo de yīfu jiù hǎo le, tīqiú de shíhou bú huì lěng de.",
+         pl:"Nic nie szkodzi, wystarczy założyć jedną ciepłą rzecz więcej — w czasie gry nie będzie zimno."}
+      ],
+      questions:[
+        {num:"3.1", zh:"他们星期六下午几点在哪儿见？要踢多长时间足球？", pl:"O której i gdzie spotykają się w sobotę po południu oraz jak długo będą grać?"},
+        {num:"3.2", zh:"星期六下午天气怎么样？他觉得应该怎么办？", pl:"Jaka ma być pogoda w sobotę po południu i co według niego trzeba zrobić?"}
+      ]
+    },
+    { id:"d4", title:"Dialog 4 — 新同事的生日礼物 (Prezent dla kolegi)",
+      lines:[
+        {sp:"yunxi", who:"Mężczyzna", zh:"下个星期三是新同事的生日，我们买什么礼物送给他好呢？",
+         pin:"Xià ge xīngqīsān shì xīn tóngshì de shēngrì, wǒmen mǎi shénme lǐwù sòng gěi tā hǎo ne?",
+         pl:"W przyszłą środę są urodziny nowego kolegi z pracy — jaki prezent mu kupimy?"},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"他很喜欢喝茶，对法国红酒不太感兴趣，我们买好一点儿的中国茶吧。",
+         pin:"Tā hěn xǐhuan hē chá, duì Fǎguó hóngjiǔ bú tài gǎn xìngqù, wǒmen mǎi hǎo yìdiǎnr de Zhōngguó chá ba.",
+         pl:"Bardzo lubi pić herbatę, a francuskim winem średnio się interesuje — kupmy lepszą chińską herbatę."},
+        {sp:"yunxi", who:"Mężczyzna", zh:"太好了！他办公室旁边那家茶店的服务很好。",
+         pin:"Tài hǎo le! Tā bàngōngshì pángbiān nà jiā chádiàn de fúwù hěn hǎo.",
+         pl:"Świetnie! Ta herbaciarnia obok jego biura ma bardzo dobrą obsługę."},
+        {sp:"xiaoxiao", who:"Kobieta", zh:"但是礼物贵一点儿没关系，我们四个人一起买。",
+         pin:"Dànshì lǐwù guì yìdiǎnr méiguānxi, wǒmen sì ge rén yìqǐ mǎi.",
+         pl:"Ale nic nie szkodzi, jeśli prezent będzie trochę droższy — składamy się we czwórkę."}
+      ],
+      questions:[
+        {num:"4.1", zh:"下个星期三是谁的生日？他喜欢喝什么，不喜欢喝什么？", pl:"Czyje urodziny są w przyszłą środę? Co lubi pić, a za czym nie przepada?"},
+        {num:"4.2", zh:"他们决定买什么礼物？为什么说贵一点儿没关系？", pl:"Jaki prezent postanowili kupić i dlaczego mówią, że wyższa cena nie szkodzi?"}
+      ]
+    }
+  ]
+},
+
 { id:"set10", name:"Set 10 · 12-30 · Tort z lodówki, porządki, okulista i słownik (HSK 2→3)",
   intro:"4 krótkie dialogi wyłącznie z dotychczasowej bazy znaków (w tym z Czytanki 11, bez słów z Czytanki 12) + proste pytania otwarte. Odpowiedzi (np. 1.1 …, 1.2 …) wpisz w czacie.",
   dialogs:[
@@ -2100,6 +2186,41 @@ renderListeningSet(LISTENINGS[0]);
    { id:"cNN", name:"Czytanka NN · MM-DD · Tytuł", title:"Czytanka NN — Tytuł",
      paragraphs:[ ["zdanie1。","zdanie2。"], ["zdanie3。"], ... ] } */
 const READINGS = [
+{ id:"c13",
+  name:"Czytanka 13 · 12-31 · 新邻居和饺子",
+  title:"Czytanka 13 — 新邻居和饺子",
+  paragraphs:[
+    [
+      "上个月，我家旁边搬来了一个新邻居，他是从北京来的中国老师。",
+      "这个新邻居非常热情，每次在门旁边看见我们，总是笑着和我们说话。"
+    ],
+    [
+      "上个星期六，因为妻子去英国旅游了，我一个人在家不想自己做菜，就去小商店买了一些面包。",
+      "刚走到家门旁边，热情的邻居开门看见了我，请我去他家里吃晚饭。"
+    ],
+    [
+      "我进去以后，看见厨房的桌子上放着很多新鲜的肉和菜，他正在准备做饺子。",
+      "我说：“我以前只吃过中国饭店的饺子，还没自己做过，今天我也想学一学！”"
+    ],
+    [
+      "邻居笑着说：“做饺子其实很简单，你这么聪明，学一次就会了！”",
+      "他先拿来两个大盘子放在桌子上，再拿出一小碗水，然后很认真教我怎么做。"
+    ],
+    [
+      "我学得很快，做了十几个以后，觉得做饺子非常有意思。",
+      "除了饺子以外，那天晚上邻居还做了新鲜的鱼和羊肉。"
+    ],
+    [
+      "吃饭的时候，我吃了自己做的饺子，味道非常好！",
+      "除了味道好以外，和这么聪明、热情的邻居一起说话也让我非常高兴。"
+    ],
+    [
+      "回家以前，邻居还让我拿几个饺子回去，明天早上吃。",
+      "现在我们常常一起喝茶、看电影，我觉得有一个好邻居真是太幸福了！"
+    ]
+  ]
+},
+
 { id:"c12",
   name:"Czytanka 12 · 12-30 · 学习的好办法",
   title:"Czytanka 12 — 学习的好办法",
